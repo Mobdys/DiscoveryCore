@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "discovery_benchmark",
+  "version": "${version}",
+  "name": "Discovery Benchmark",
+  "description": "Optional dedicated-server instrumentation for matched workload comparisons.",
+  "license": "Apache-2.0",
+  "environment": "server",
+  "entrypoints": { "main": ["dev.discoverycore.benchmark.DiscoveryBenchmark"] },
+  "mixins": ["discovery-benchmark.mixins.json"],
+  "depends": { "java": ">=25", "minecraft": "26.3", "fabric-api": "*" }
+}

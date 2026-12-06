@@ -1,0 +1,12 @@
+.gradle/
+**/build/
+**/run/
+**/runs/
+**/logs/
+.idea/
+.vscode/
+*.iml
+*.hprof
+hs_err_pid*.log
+__pycache__/
+*.pyc

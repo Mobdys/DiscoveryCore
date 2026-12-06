@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "lit=false": { "model": "discoverycore:block/indicator" },
+    "lit=true": { "model": "discoverycore:block/indicator_lit" }
+  }
+}

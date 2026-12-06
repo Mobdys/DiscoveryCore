@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "discoverycore",
+  "version": "${version}",
+  "name": "DiscoveryCore",
+  "description": "Negotiated, per-connection compatibility for Fabric content.",
+  "environment": "*",
+  "license": "Apache-2.0",
+  "entrypoints": {
+    "main": ["dev.discoverycore.server.DiscoveryCore", "dev.discoverycore.visual.VisualPalette"],
+    "client": ["dev.discoverycore.client.DiscoveryCoreClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

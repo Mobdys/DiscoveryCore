@@ -1,0 +1,11 @@
+{
+  "textures": {
+    "block/indicator_lit": {
+      "file": "core/src/main/resources/assets/discoverycore/textures/block/indicator_lit.png",
+      "credit": "DiscoveryCore contributors",
+      "license": "Apache-2.0",
+      "license_file": "LICENSE",
+      "redistribution_approved": true
+    }
+  }
+}

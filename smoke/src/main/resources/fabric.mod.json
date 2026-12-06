@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "discovery_smoke",
+  "version": "1.0.0",
+  "name": "DiscoveryCore integration test probe",
+  "environment": "client",
+  "entrypoints": { "client": ["org.discoverycore.smoke.SmokeClient"] },
+  "depends": { "minecraft": "26.3", "fabric-api": "*", "discoverycore": "*" }
+}

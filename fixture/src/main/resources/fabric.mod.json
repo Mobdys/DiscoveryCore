@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "discovery_fixture",
+  "version": "${version}",
+  "name": "Discovery Fixture",
+  "description": "Reference content adapter with a relay, token and private pulse channel.",
+  "license": "Apache-2.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.discoverycore.fixture.DiscoveryFixture"],
+    "client": ["dev.discoverycore.fixture.client.DiscoveryFixtureClient"]
+  },
+  "depends": {
+    "minecraft": "26.3",
+    "java": ">=25",
+    "discoverycore": "*",
+    "polymer-core": "0.18.8+26.3",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,29 @@
+import groovy.json.JsonOutput
+
+// Capture the same arguments and runtime classpaths that Loom uses to launch
+// the normal development clients. Python runs them concurrently without multiple
+// Gradle daemons fighting over a Loom cache or keeping the test worlds locked.
+tasks.register('prepareSmoke') {
+    def clients = [host: project(':fixture'), viewer: project(':core')]
+    dependsOn tasks.named('jar')
+    clients.values().each { owner ->
+        dependsOn owner.tasks.named('jar')
+        dependsOn owner.tasks.named('configureClientLaunch')
+    }
+    doLast {
+        def launch = clients.collectEntries { role, owner ->
+            def run = owner.tasks.named('runClient').get()
+            def dli = rootProject.file(".gradle/loom-cache/projects/${owner.name}/launch.cfg")
+            if (!dli.isFile()) throw new GradleException("Missing Loom launch configuration for ${owner.path}")
+            [(role): [java: run.javaLauncher.get().executablePath.asFile.absolutePath,
+                      jvm: ["-Dfabric.dli.config=${dli.absolutePath}", '-Dfabric.dli.env=client',
+                            '-Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient'],
+                      main: run.mainClass.get(), args: ['--version', rootProject.minecraft_version, '--accessToken', 'FabricMC'],
+                      classpath: run.classpath.asPath]]
+        }
+        launch.probe = tasks.named('jar').get().archiveFile.get().asFile.absolutePath
+        def target = layout.buildDirectory.file('smoke/launch.json').get().asFile
+        target.parentFile.mkdirs()
+        target.text = JsonOutput.prettyPrint(JsonOutput.toJson(launch))
+    }
+}

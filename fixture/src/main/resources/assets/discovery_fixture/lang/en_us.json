@@ -1,0 +1,6 @@
+{
+  "block.discovery_fixture.pulse_relay": "Pulse Relay",
+  "item.discovery_fixture.relay_token": "Relay Token",
+  "message.discovery_fixture.on": "Relay activated",
+  "message.discovery_fixture.off": "Relay deactivated"
+}

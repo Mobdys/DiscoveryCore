@@ -1,0 +1,10 @@
+base.archivesName = 'discovery-fixture'
+
+dependencies {
+    implementation project(':core')
+    implementation "eu.pb4:polymer-core:${polymer_version}"
+}
+
+tasks.withType(Jar).configureEach {
+    from('licenses') { into 'META-INF/licenses' }
+}

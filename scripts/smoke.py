@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 """Run two independent, real Fabric clients against a third client's loopback server."""
 import argparse
+from contextlib import nullcontext
 import json
 import os
 from pathlib import Path
+import shutil
 import socket
 import subprocess
 import sys
 import tempfile
 import time
+from smoke_pack import serve_sample
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILD = ROOT / "smoke" / "build"
@@ -40,6 +43,7 @@ class Scenario:
         self.files = {}
         self.passed = []
         self.exit_codes = {}
+        self.pack = None
 
     def start(self, role):
         instance = self.directory / role
@@ -51,6 +55,10 @@ class Scenario:
             "enableVsync:true\nsoundCategory_master:0.0\n", encoding="utf-8"
         )
         config = self.plan["viewer" if role == "viewer" else "host"]
+        mods = instance / "mods"
+        mods.mkdir()
+        for jar in config["mods"]:
+            shutil.copyfile(jar, mods / Path(jar).name)
         args = [
             "-classpath", config["classpath"], *config["jvm"],
             "-Xms384m", "-Xmx2g", "-XX:ActiveProcessorCount=6",
@@ -67,6 +75,9 @@ class Scenario:
             "--width", "800", "--height", "480"
         ]
         argfile = instance / "launch.args"
+        if self.pack is not None:
+            args[:0] = ["-Ddiscovery.smoke.pack." + key + "=" + self.pack[key]
+                        for key in ("url", "sha1", "packed", "bundled")]
         argfile.write_text("\n".join(map(quote_java, args)), encoding="utf-8")
         self.files[role] = (instance / "console.log").open("wb")
         self.processes[role] = subprocess.Popen(
@@ -113,6 +124,14 @@ class Scenario:
                    ("member", "DC_SMOKE_LOADOUT role=member fixture=true")])
         self.signal("inspect")
         self.wait([(role, "DC_SMOKE_PRESENT role=" + role) for role in ("viewer", "member")])
+        if self.pack is not None:
+            self.signal("offer-pack")
+            self.wait([("host", "DC_SMOKE_PACK_REPLY player=DCViewer status=SUCCESSFULLY_LOADED"),
+                       ("host", "DC_SMOKE_PACK_REPLY player=DCMember status=DECLINED")])
+            self.signal("inspect-pack")
+            self.wait([(role, "DC_SMOKE_PACK_TEXTURE role=" + role) for role in ("viewer", "member")])
+            if self.pack["requests"] != ["/palette.zip"]:
+                raise RuntimeError("Expected one download of the optional sample pack")
         self.signal("lever")
         self.wait([("host", "DC_SMOKE_VANILLA_LEVER powered=true")])
         self.signal("viewer-use")
@@ -145,6 +164,8 @@ class Scenario:
         # The old JVM has exited and the server confirmed that it saved the player.
         # Keep shutdown diagnostics distinct from the new instance's assertions.
         self.exit_codes["viewer"] = viewer.returncode
+        if self.pack is not None:
+            self.wait([("viewer", "DC_SMOKE_PACK_RESTORED bundled=true")])
         self.start("upgraded")
         self.wait([("upgraded", "DC_SMOKE_LOADOUT role=upgraded fixture=true"),
                    ("upgraded", "DiscoveryCore handshake complete")])
@@ -177,6 +198,7 @@ class Scenario:
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--prepared", action="store_true", help="Reuse plan created by :smoke:prepareSmoke")
+    parser.add_argument("--test-pack", action="store_true", help="Test accepting and declining the optional sample pack")
     parser.add_argument("--java", type=Path, help="Java 25 executable to use for the Minecraft clients")
     parser.add_argument("--graphics", choices=["default", "opengl", "vulkan"], default="default")
     parser.add_argument("--timeout", type=float, default=180, help="Seconds per observed stage")
@@ -195,7 +217,11 @@ def main():
     print("Evidence directory " + str(directory), flush=True)
     report = {"passed": False, "checks": scenario.passed}
     try:
-        scenario.run()
+        with (serve_sample(ROOT, directory) if cli.test_pack else nullcontext()) as pack:
+            scenario.pack = pack
+            scenario.run()
+            if pack is not None:
+                report["resourcePack"] = {"sha1": pack["sha1"], "completedDownloads": len(pack["requests"])}
         report["passed"] = True
     except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:
         report["failure"] = str(error)

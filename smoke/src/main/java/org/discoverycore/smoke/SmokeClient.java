@@ -68,6 +68,9 @@ public final class SmokeClient implements ClientModInitializer {
     private java.util.UUID originalViewer;
     private boolean checkedUpgrade;
     private boolean upgradedClientLoaded;
+    private boolean packOffered;
+    private boolean packChecked;
+    private int idleMenuTicks;
     private int ticks;
     private long started;
 
@@ -79,15 +82,41 @@ public final class SmokeClient implements ClientModInitializer {
         port = Integer.getInteger("discovery.smoke.port");
         boolean fixture = FabricLoader.getInstance().isModLoaded("discovery_fixture");
         if (fixture != !role.equals("viewer")) throw new IllegalStateException("Unexpected fixture on " + role);
-        LOG.info("DC_SMOKE_LOADOUT role={} fixture={}", role, fixture);
+        checkInstalledJar("discoverycore");
+        if (fixture) checkInstalledJar("discovery_fixture");
+        LOG.info("DC_SMOKE_LOADOUT role={} fixture={} installedJars=true", role, fixture);
         ClientTickEvents.END_CLIENT_TICK.register(this::tickClient);
         if (role.equals("host")) ServerTickEvents.END_SERVER_TICK.register(this::tickServer);
+    }
+
+    private static void checkInstalledJar(String id) {
+        var loader = FabricLoader.getInstance();
+        var paths = loader.getModContainer(id).orElseThrow().getOrigin().getPaths();
+        Path mods = loader.getGameDir().resolve("mods").toAbsolutePath().normalize();
+        if (paths.size() != 1 || !paths.getFirst().toAbsolutePath().normalize().getParent().equals(mods)
+                || !paths.getFirst().getFileName().toString().endsWith(".jar")) {
+            throw new IllegalStateException("Expected an installed JAR in mods for " + id + ", got " + paths);
+        }
     }
 
     private void tickClient(Minecraft client) {
         if (role.equals("viewer") && exists("disconnect-viewer") && client.level != null) {
             client.disconnectFromWorld(Component.translatable("multiplayer.status.quitting"));
             return;
+        }
+        if (role.equals("viewer") && exists("stop-viewer") && !exists("stop")) {
+            // Disconnect can schedule a resource reload. Give the renderer time to release the server pack.
+            if (client.level != null || client.gui.overlay() != null) {
+                idleMenuTicks = 0;
+                return;
+            }
+            if (++idleMenuTicks < 40) return;
+            if (packChecked) {
+                var texture = client.getResourceManager().getResource(PackProbe.TEXTURE).orElseThrow();
+                if (!texture.sourcePackId().equals("discoverycore")) return;
+                PackProbe.checkTexture(client, role, false);
+                LOG.info("DC_SMOKE_PACK_RESTORED bundled=true");
+            }
         }
         if (exists("stop") || exists("stop-" + role)) {
             client.stop();
@@ -108,8 +137,13 @@ public final class SmokeClient implements ClientModInitializer {
                                 .getOrThrow(WorldPresets.FLAT).value().createWorldDimensions(), client.gui.screen());
             } else {
                 String address = "127.0.0.1:" + port;
+                var entry = new ServerData("DiscoveryCore test", address, ServerData.Type.OTHER);
+                if (PackProbe.URL != null) {
+                    entry.setResourcePackStatus(role.equals("viewer")
+                            ? ServerData.ServerPackStatus.ENABLED : ServerData.ServerPackStatus.DISABLED);
+                }
                 ConnectScreen.startConnecting(client.gui.screen(), client, ServerAddress.parseString(address),
-                        new ServerData("DiscoveryCore test", address, ServerData.Type.OTHER), false, null);
+                        entry, false, null);
             }
             return;
         }
@@ -151,6 +185,10 @@ public final class SmokeClient implements ClientModInitializer {
                     role, block, item, blockTexture, itemTexture, (System.nanoTime() - started) / 1_000_000);
         }
         if (!presented) return;
+        if (PackProbe.URL != null && !packChecked && exists("inspect-pack") && client.gui.overlay() == null) {
+            PackProbe.checkTexture(client, role, role.equals("viewer"));
+            packChecked = true;
+        }
         if (!usedLever && role.equals("viewer") && exists("lever")) {
             usedLever = true;
             use(client, LEVER);
@@ -195,6 +233,10 @@ public final class SmokeClient implements ClientModInitializer {
         ServerPlayer member = server.getPlayerList().getPlayerByName("DCMember");
         if (viewer == null || member == null) return;
         ServerLevel world = server.overworld();
+        if (PackProbe.URL != null && !packOffered && exists("offer-pack")) {
+            PackProbe.offer(viewer, member);
+            packOffered = true;
+        }
         if (!setup) {
             originalViewer = viewer.getUUID();
             Block relay = BuiltInRegistries.BLOCK.getOptional(Identifier.parse(REAL_BLOCK)).orElseThrow();

@@ -15,11 +15,15 @@ tasks.register('prepareSmoke') {
             def run = owner.tasks.named('runClient').get()
             def dli = rootProject.file(".gradle/loom-cache/projects/${owner.name}/launch.cfg")
             if (!dli.isFile()) throw new GradleException("Missing Loom launch configuration for ${owner.path}")
+            def mods = role == 'viewer' ? [clients.viewer] : [clients.viewer, clients.host]
+            def jars = mods.collect { it.tasks.named('jar').get().archiveFile.get().asFile }
+            def developmentFiles = mods.collectMany { it.sourceSets.main.output.files.toList() } + jars
+            def runtime = run.classpath.minus(files(developmentFiles))
             [(role): [java: run.javaLauncher.get().executablePath.asFile.absolutePath,
                       jvm: ["-Dfabric.dli.config=${dli.absolutePath}", '-Dfabric.dli.env=client',
                             '-Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient'],
                       main: run.mainClass.get(), args: ['--version', rootProject.minecraft_version, '--accessToken', 'FabricMC'],
-                      classpath: run.classpath.asPath]]
+                      classpath: runtime.asPath, mods: jars.collect { it.absolutePath }]]
         }
         launch.probe = tasks.named('jar').get().archiveFile.get().asFile.absolutePath
         def target = layout.buildDirectory.file('smoke/launch.json').get().asFile

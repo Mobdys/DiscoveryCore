@@ -9,7 +9,8 @@ import zipfile
 import zlib
 from pathlib import Path
 
-SLOTS = ("block/indicator", "block/indicator_lit", "item/token")
+SLOTS = {"block/indicator": "block/oxidized_copper", "block/indicator_lit": "block/sea_lantern",
+         "item/token": "item/prismarine_crystals"}
 PNG = b"\x89PNG\r\n\x1a\n"
 MAX_PNG = 64 * 1024
 MAX_PACK = 256 * 1024
@@ -153,7 +154,7 @@ def build(manifest, asset_dir):
         path = source(root, entry["file"])
         if path.suffix.lower() != ".png":
             raise ValueError("Textures must be PNG files")
-        entries[f"assets/discoverycore/textures/{slot}.png"] = canonical_png(bounded_read(path, MAX_PNG))
+        entries[f"assets/minecraft/textures/{SLOTS[slot]}.png"] = canonical_png(bounded_read(path, MAX_PNG))
         terms = bounded_read(source(root, entry["license_file"]), 32768).decode("utf-8")
         if not terms.strip() or any(ord(c) < 32 and c not in "\r\n\t" for c in terms):
             raise ValueError("License terms must be nonempty UTF-8 text")

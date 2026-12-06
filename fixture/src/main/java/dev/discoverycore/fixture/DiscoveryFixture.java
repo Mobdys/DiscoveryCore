@@ -1,7 +1,6 @@
 package dev.discoverycore.fixture;
 
 import dev.discoverycore.api.DiscoveryCoreApi;
-import dev.discoverycore.visual.VisualPalette;
 import eu.pb4.polymer.core.api.item.PolymerItem;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
@@ -32,11 +31,16 @@ public final class DiscoveryFixture implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        PayloadTypeRegistry.clientboundPlay().register(PulsePayload.ID, PulsePayload.CODEC);
+        if (!net.fabricmc.loader.api.FabricLoader.getInstance().isModLoaded("discoverycore")) {
+            if (net.fabricmc.loader.api.FabricLoader.getInstance().getEnvironmentType() == net.fabricmc.api.EnvType.SERVER)
+                throw new IllegalStateException("Install DiscoveryCore on the server to host Discovery Fixture");
+            return;
+        }
         Registry.register(BuiltInRegistries.BLOCK, BLOCK_KEY,
                 new PulseRelayBlock(BlockBehaviour.Properties.of().setId(BLOCK_KEY).strength(2.0F)
                         .lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 7 : 0)));
         Registry.register(BuiltInRegistries.ITEM, ITEM_KEY, new RelayToken());
-        PayloadTypeRegistry.clientboundPlay().register(PulsePayload.ID, PulsePayload.CODEC);
         DiscoveryCoreApi.registerFeature(ACTIVATE, MOD_ID, Set.of("polymer-core"), PulsePayload.ID.id());
     }
 
@@ -47,12 +51,12 @@ public final class DiscoveryFixture implements ModInitializer {
 
         @Override
         public Item getPolymerItem(ItemStack stack, PacketContext context) {
-            return VisualPalette.TOKEN;
+            return net.minecraft.world.item.Items.PRISMARINE_CRYSTALS;
         }
 
         @Override
         public Identifier getPolymerItemModel(ItemStack stack, PacketContext context, HolderLookup.Provider lookup) {
-            return BuiltInRegistries.ITEM.getKey(VisualPalette.TOKEN);
+            return BuiltInRegistries.ITEM.getKey(net.minecraft.world.item.Items.PRISMARINE_CRYSTALS);
         }
 
         @Override

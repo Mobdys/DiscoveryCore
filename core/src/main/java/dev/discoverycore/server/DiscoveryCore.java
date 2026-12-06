@@ -1,6 +1,5 @@
 package dev.discoverycore.server;
 
-import dev.discoverycore.protocol.HandshakePackets;
 import dev.discoverycore.protocol.HandshakePackets.Hello;
 import dev.discoverycore.protocol.HandshakePackets.ModList;
 import dev.discoverycore.protocol.HandshakePackets.Ready;
@@ -36,7 +35,7 @@ public final class DiscoveryCore implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        HandshakePackets.register();
+        dev.discoverycore.protocol.HandshakePackets.register();
         ServerLifecycleEvents.SERVER_STARTED.register(server -> {
             FeatureRegistry.freeze();
             catalog = ModCatalog.inspect(server);
@@ -86,8 +85,12 @@ public final class DiscoveryCore implements ModInitializer {
             var session = session(handler);
             if (server.getTickCount() - entry.getValue() >= TIMEOUT_TICKS) {
                 iterator.remove();
-                session.close();
-                handler.disconnect(Component.literal("DiscoveryCore v1 required: mod channels or manifest missing"));
+                if (session.phase() == Handshake.Phase.WAIT_CHANNELS) {
+                    session.viewer();
+                } else {
+                    session.close();
+                    handler.disconnect(Component.literal("DiscoveryCore adapter handshake timed out"));
+                }
             } else if (session.phase() == Handshake.Phase.WAIT_CHANNELS
                     && ServerPlayNetworking.canSend(handler, Hello.ID) && ServerPlayNetworking.canSend(handler, Ready.ID)) {
                 session.challenge();

@@ -4,7 +4,16 @@
   "version": "1.0.0",
   "name": "DiscoveryCore integration test probe",
   "environment": "client",
-  "entrypoints": { "client": ["org.discoverycore.smoke.SmokeClient"] },
-  "mixins": ["discovery-smoke.mixins.json"],
-  "depends": { "minecraft": "26.3", "fabric-api": "*", "discoverycore": "*" }
+  "entrypoints": {
+    "client": [
+      "org.discoverycore.smoke.SmokeClient"
+    ]
+  },
+  "mixins": [
+    "discovery-smoke.mixins.json"
+  ],
+  "depends": {
+    "minecraft": "26.3",
+    "fabric-api": "*"
+  }
 }

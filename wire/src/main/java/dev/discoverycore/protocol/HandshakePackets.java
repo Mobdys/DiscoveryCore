@@ -9,13 +9,19 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.resources.Identifier;
 
-public final class HandshakePackets {
-    private HandshakePackets() {}
+public final class HandshakePackets implements net.fabricmc.api.ModInitializer {
 
-    public static void register() {
+    private static boolean registered;
+
+    @Override
+    public void onInitialize() { register(); }
+
+    public static synchronized void register() {
+        if (registered) return;
         PayloadTypeRegistry.clientboundPlay().register(Hello.ID, Hello.CODEC);
         PayloadTypeRegistry.serverboundPlay().register(ModList.ID, ModList.CODEC);
         PayloadTypeRegistry.clientboundPlay().register(Ready.ID, Ready.CODEC);
+        registered = true;
     }
 
     private static <T extends CustomPacketPayload> CustomPacketPayload.Type<T> id(String path) {

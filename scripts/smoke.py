@@ -52,12 +52,15 @@ class Scenario:
             "version:5023\nonboardAccessibility:false\njoinedFirstServer:true\npauseOnLostFocus:false\n"
             "renderDistance:5\nsimulationDistance:5\nmaxFps:30\nfullscreen:false\n"
             f'preferredGraphicsBackend:"{self.graphics}"\n'
+            "key_key.attack:key.keyboard.unknown\nkey_key.use:key.keyboard.unknown\n"
             "enableVsync:true\nsoundCategory_master:0.0\n", encoding="utf-8"
         )
         config = self.plan["viewer" if role == "viewer" else "host"]
         mods = instance / "mods"
         mods.mkdir()
         for jar in config["mods"]:
+            if role in ("member", "upgraded") and Path(jar).name.startswith("discoverycore-"):
+                continue
             shutil.copyfile(jar, mods / Path(jar).name)
         args = [
             "-classpath", config["classpath"], *config["jvm"],
@@ -77,7 +80,7 @@ class Scenario:
         argfile = instance / "launch.args"
         if self.pack is not None:
             args[:0] = ["-Ddiscovery.smoke.pack." + key + "=" + self.pack[key]
-                        for key in ("url", "sha1", "packed", "bundled")]
+                        for key in ("url", "sha1", "packed")]
         argfile.write_text("\n".join(map(quote_java, args)), encoding="utf-8")
         self.files[role] = (instance / "console.log").open("wb")
         self.processes[role] = subprocess.Popen(
@@ -115,10 +118,10 @@ class Scenario:
         self.start("host")
         self.wait([("host", "DC_SMOKE_LISTENING")])
         self.start("viewer")
-        self.wait([("host", "DiscoveryCore profile ready for DCViewer")])
+        self.wait([("host", "DCViewer joined the game")])
         self.start("member")
         self.wait([("host", "DC_SMOKE_CONCURRENT players=3"),
-                   ("host", "DiscoveryCore profile ready for DCViewer"),
+                   ("host", "DCViewer joined the game"),
                    ("host", "DiscoveryCore profile ready for DCMember"),
                    ("viewer", "DC_SMOKE_LOADOUT role=viewer fixture=false"),
                    ("member", "DC_SMOKE_LOADOUT role=member fixture=true")])
@@ -166,6 +169,9 @@ class Scenario:
         self.exit_codes["viewer"] = viewer.returncode
         if self.pack is not None:
             self.wait([("viewer", "DC_SMOKE_PACK_RESTORED bundled=true")])
+        if self.vanilla_home:
+            from vanilla_client import join_stock_client
+            join_stock_client(self, self.vanilla_home)
         self.start("upgraded")
         self.wait([("upgraded", "DC_SMOKE_LOADOUT role=upgraded fixture=true"),
                    ("upgraded", "DiscoveryCore handshake complete")])
@@ -203,6 +209,7 @@ def main():
     parser.add_argument("--graphics", choices=["default", "opengl", "vulkan"], default="default")
     parser.add_argument("--timeout", type=float, default=180, help="Seconds per observed stage")
     parser.add_argument("--output", type=Path, help="Parent directory for a fresh test run")
+    parser.add_argument("--vanilla-home", type=Path, help="Also exercise an installed Mojang 26.3 Windows client")
     cli = parser.parse_args()
     if not cli.prepared:
         prepare()
@@ -214,6 +221,7 @@ def main():
         available.bind(("127.0.0.1", 0))
         port = available.getsockname()[1]
     scenario = Scenario(plan, directory, cli.timeout, port, cli.graphics, cli.java.resolve() if cli.java else None)
+    scenario.vanilla_home = cli.vanilla_home
     print("Evidence directory " + str(directory), flush=True)
     report = {"passed": False, "checks": scenario.passed}
     try:
@@ -223,7 +231,7 @@ def main():
             if pack is not None:
                 report["resourcePack"] = {"sha1": pack["sha1"], "completedDownloads": len(pack["requests"])}
         report["passed"] = True
-    except (RuntimeError, OSError, subprocess.TimeoutExpired) as error:
+    except (RuntimeError, OSError, subprocess.SubprocessError) as error:
         report["failure"] = str(error)
         print(str(error), file=sys.stderr)
     finally:

@@ -4,17 +4,13 @@
 
 [İngilizce README](README.md) · [Uyumluluk tablosu](COMPATIBILITY.md) · [Gerçek istemcilerle test sonuçları](docs/RESULTS.md) · [Mimari](ARCHITECTURE.md)
 
-## Kurulum
+## 0.1.0-alpha.2 kurulumu
 
-Sunucuda ve istemcilerde Java **25**, Fabric Loader **0.20.1** ve Fabric API **0.169.0+26.3** kullanın. Aşağıdaki ek JAR dosyalarını ilgili kurulumun `mods` klasörüne koyun.
+**Sunucuya** Java 25, Fabric Loader 0.20.1, Fabric API 0.169.0+26.3, Polymer 0.18.8+26.3 ve DiscoveryCore alpha.2 kurun. Normal oyuncular Minecraft Java Edition 26.3 ile doğrudan bağlanabilir. LAN dünyası açıyorsanız sunucu dosyalarını dünyayı açan kişinin profiline kurun.
 
-| Kurulum | Gerekli ek modlar |
-| --- | --- |
-| Test rölesini barındıran sunucu | DiscoveryCore, Discovery Fixture, Polymer 0.18.8+26.3 |
-| Röleyi görecek oyuncu | DiscoveryCore |
-| Röleyi çalıştıracak oyuncu | DiscoveryCore, Discovery Fixture, Polymer 0.18.8+26.3 |
+Örnek röleyi kullanmak için sunucuya ayrıca Discovery Fixture alpha.2 ekleyin. Oyuncular bakır sargıları ve iki altın kontağı kaynak paketi indirmeden görür. Röleyi çalıştırmak isteyen oyuncu kendi profiline Fabric, Fabric API, Polymer ve Discovery Fixture kurar. Çalıştırma için istemciye DiscoveryCore kurulması gerekmez. Token varsayılan olarak prizmarin kristali görünümündedir.
 
-Sunucu yöneticisi `/setblock ~ ~ ~2 discovery_fixture:pulse_relay` ile röleyi yerleştirebilir ve `/give @a discovery_fixture:relay_token` ile örnek eşyayı dağıtabilir. Oyuncular röleye boş elle sağ tıklar. Uyumlu istemci röleyi çalıştırdığında diğer oyuncu da durum değişikliğini görebilir. Eksik modu ve bağımlılıklarını sonradan yükleyen oyuncu, oyunu yeniden başlatıp bağlandığında sunucu yeni bir profil oluşturur. [Adım adım örnek](docs/ADAPTERS.md) · [Polymer sürümü](https://modrinth.com/mod/polymer/version/frFCXC9H)
+Önceki sürümden geçerken dünyayı yedekleyin ve sunucuyu kapatıp eski JAR dosyalarını yenileriyle değiştirin. Röleyi yerleştirmek için `/setblock ~ ~ ~2 discovery_fixture:pulse_relay` kullanabilirsiniz. [Polymer sürümü](https://modrinth.com/mod/polymer/version/frFCXC9H)
 
 ## Derleme ve test
 

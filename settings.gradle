@@ -6,4 +6,4 @@ pluginManagement {
     }
 }
 rootProject.name = 'DiscoveryCore'
-include 'core', 'fixture', 'smoke', 'benchmark'
+include 'wire', 'core', 'fixture', 'smoke', 'benchmark'

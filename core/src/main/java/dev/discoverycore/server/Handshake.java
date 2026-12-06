@@ -6,7 +6,7 @@ import java.util.Set;
 
 /** Owned by exactly one server play network handler on the game thread. */
 final class Handshake {
-    enum Phase { WAIT_CHANNELS, WAIT_MANIFEST, READY, CLOSED }
+    enum Phase { WAIT_CHANNELS, WAIT_MANIFEST, READY, VIEWER, CLOSED }
 
     private final long nonce;
     private Phase phase = Phase.WAIT_CHANNELS;
@@ -33,6 +33,11 @@ final class Handshake {
         matches = Manifest.matching(mods, required);
         phase = Phase.READY;
         return true;
+    }
+
+    void viewer() {
+        if (phase != Phase.WAIT_CHANNELS) throw new IllegalStateException("Challenge already issued");
+        phase = Phase.VIEWER;
     }
 
     void close() {

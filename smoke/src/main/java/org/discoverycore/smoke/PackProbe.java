@@ -23,14 +23,14 @@ public final class PackProbe {
         member.connection.send(offer);
     }
 
-    static final Identifier TEXTURE = Identifier.parse("discoverycore:textures/block/indicator_lit.png");
+    static final Identifier TEXTURE = Identifier.parse("minecraft:textures/block/sea_lantern.png");
 
     static void checkTexture(Minecraft client, String role, boolean downloaded) {
         var resource = client.getResourceManager().getResource(TEXTURE).orElseThrow();
-        String expected = System.getProperty("discovery.smoke.pack." + (downloaded ? "packed" : "bundled"));
+        String packed = System.getProperty("discovery.smoke.pack.packed");
         try (var input = resource.open()) {
             String actual = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(input.readAllBytes()));
-            if (!expected.equals(actual)) throw new IllegalStateException("Unexpected pack texture on " + role);
+            if (downloaded != packed.equals(actual) || (!downloaded && !resource.sourcePackId().equals("vanilla"))) throw new IllegalStateException("Unexpected pack texture on " + role);
             LoggerFactory.getLogger("DiscoverySmoke").info("DC_SMOKE_PACK_TEXTURE role={} source={} sha256={}",
                     role, resource.sourcePackId(), actual);
         } catch (IOException | NoSuchAlgorithmException e) {

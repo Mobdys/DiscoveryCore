@@ -1,6 +1,6 @@
 # Optional static texture packs
 
-The client mod ships original textures for its three shared palette slots. An operator can offer a Minecraft resource pack to recolor or replace those textures. Every use of a given palette slot sees the same override. Both a missing-mod client and a fully modded client can decline the optional pack and keep their installed assets. Feature negotiation runs independently.
+Alpha.2 renders the physical relay assembly using vanilla display entities. No pack is required to see its shape or switching coil. The optional compiler maps the three logical slots to oxidized copper, sea lantern and prismarine crystals respectively. Accepting this pack also changes other uses of the same vanilla textures. The default sample only changes the lit coil material.
 
 ## Compile a pack
 

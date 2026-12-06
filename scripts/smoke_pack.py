@@ -16,12 +16,9 @@ def serve_sample(root: Path, directory: Path):
     subprocess.run([sys.executable, str(root / "tools/palette_pack.py"),
                     str(root / "tools/palette-example.json"), str(root), str(archive)], check=True)
     data = archive.read_bytes()
-    texture = "assets/discoverycore/textures/block/indicator_lit.png"
+    texture = "assets/minecraft/textures/block/sea_lantern.png"
     with zipfile.ZipFile(io.BytesIO(data)) as pack:
         packed = pack.read(texture)
-    bundled = (root / "core/src/main/resources" / texture).read_bytes()
-    if bundled == packed:
-        raise RuntimeError("Test requires distinguishable source and normalized PNG bytes")
     requests = []
 
     class Handler(BaseHTTPRequestHandler):
@@ -47,7 +44,6 @@ def serve_sample(root: Path, directory: Path):
                 "url": f"http://127.0.0.1:{server.server_port}/palette.zip",
                 "sha1": hashlib.sha1(data).hexdigest(),
                 "packed": hashlib.sha256(packed).hexdigest(),
-                "bundled": hashlib.sha256(bundled).hexdigest(),
                 "requests": requests,
             }
         finally:

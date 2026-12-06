@@ -8,6 +8,14 @@ import static org.junit.jupiter.api.Assertions.*;
 final class HandshakeTest {
     private static final Map<String, String> REQUIRED = Map.of("calibration", "1", "dependency", "2");
 
+    @Test void missingClientChannelsSettleIntoViewerWithoutFeatureAccess() {
+        var session = new Handshake(12);
+        session.viewer();
+        assertEquals(Handshake.Phase.VIEWER, session.phase());
+        assertTrue(session.matches().isEmpty());
+        assertFalse(session.accept(1, 12, REQUIRED, REQUIRED));
+    }
+
     @Test void connectionsKeepIndependentMatches() {
         var installed = new Handshake(7);
         var absent = new Handshake(8);

@@ -1,7 +1,14 @@
 base.archivesName = 'discoverycore'
 
 dependencies {
+    implementation project(':wire')
+    implementation "eu.pb4:polymer-core:${polymer_version}"
+    include project(':wire')
     testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
 }
 test { useJUnitPlatform() }
+
+tasks.withType(Jar).configureEach {
+    from(rootProject.file("fixture/licenses")) { into "META-INF/licenses" }
+}

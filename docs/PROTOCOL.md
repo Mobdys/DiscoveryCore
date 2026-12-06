@@ -18,7 +18,7 @@ A manifest carries up to 1,024 distinct IDs and fits a 30 KiB frame. IDs match `
 
 ## Connection lifetime
 
-The server indexes state by play network handler. It starts in `WAIT_CHANNELS`, issues one nonce, enters `WAIT_MANIFEST`, then enters `READY` after a matching reply. A second or out-of-order reply closes the connection. A deadline of 300 server ticks covers the complete handshake. The server polls pending connections only. Disconnect drops all negotiated state, including exact version matches. A reconnect renegotiates from the client's current installation.
+The server indexes state by play network handler. It starts in `WAIT_CHANNELS`, issues one nonce, enters `WAIT_MANIFEST`, then enters `READY` after a matching reply. A second or out-of-order reply closes the connection. After 300 ticks a connection with no advertised support becomes VIEWER with no special access. A client that accepted the challenge but failed to answer is disconnected. The server polls pending connections only. Disconnect drops all negotiated state, including exact version matches. A reconnect renegotiates from the client's current installation.
 
 The profile retains only the IDs of installed server requirements that matched exactly. `/discoverycore profile` reports the caller's own phase. Operators at permission level 2 can inspect the local server classification with `/discoverycore catalog`.
 

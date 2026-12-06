@@ -19,7 +19,7 @@ public final class VisualPalette implements ModInitializer {
     private static final ResourceKey<Block> BLOCK_KEY = ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("discoverycore", "indicator"));
     public static final Block INDICATOR = new IndicatorBlock(BlockBehaviour.Properties.of().setId(BLOCK_KEY)
             .strength(2.0F).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 7 : 0));
-    public static final Item TOKEN = new Item(new Item.Properties().setId(ITEM_KEY));
+    public static final Item TOKEN = new LegacyToken();
 
     @Override
     public void onInitialize() {
@@ -27,7 +27,22 @@ public final class VisualPalette implements ModInitializer {
         Registry.register(BuiltInRegistries.ITEM, ITEM_KEY, TOKEN);
     }
 
-    private static final class IndicatorBlock extends Block {
+    private static final class LegacyToken extends Item implements eu.pb4.polymer.core.api.item.PolymerItem {
+        LegacyToken() { super(new Item.Properties().setId(ITEM_KEY)); }
+
+        @Override
+        public Item getPolymerItem(net.minecraft.world.item.ItemStack stack, net.fabricmc.fabric.api.networking.v1.context.PacketContext context) {
+            return net.minecraft.world.item.Items.PRISMARINE_CRYSTALS;
+        }
+    }
+
+    private static final class IndicatorBlock extends Block implements eu.pb4.polymer.core.api.block.PolymerBlock {
+        @Override
+        public BlockState getPolymerBlockState(BlockState state, net.fabricmc.fabric.api.networking.v1.context.PacketContext context) {
+            return net.minecraft.world.level.block.Blocks.REDSTONE_LAMP.defaultBlockState()
+                    .setValue(BlockStateProperties.LIT, state.getValue(BlockStateProperties.LIT));
+        }
+
         private IndicatorBlock(BlockBehaviour.Properties settings) {
             super(settings);
             registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));

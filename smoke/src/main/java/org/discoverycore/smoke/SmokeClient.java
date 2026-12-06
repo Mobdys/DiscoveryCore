@@ -71,6 +71,7 @@ public final class SmokeClient implements ClientModInitializer {
     private boolean packOffered;
     private boolean packChecked;
     private int idleMenuTicks;
+    private int vanillaTicks;
     private int ticks;
     private long started;
 
@@ -82,7 +83,9 @@ public final class SmokeClient implements ClientModInitializer {
         port = Integer.getInteger("discovery.smoke.port");
         boolean fixture = FabricLoader.getInstance().isModLoaded("discovery_fixture");
         if (fixture != !role.equals("viewer")) throw new IllegalStateException("Unexpected fixture on " + role);
-        checkInstalledJar("discoverycore");
+        if (FabricLoader.getInstance().isModLoaded("discoverycore") != role.equals("host"))
+            throw new IllegalStateException("Unexpected DiscoveryCore installation on " + role);
+        if (role.equals("host")) checkInstalledJar("discoverycore");
         if (fixture) checkInstalledJar("discovery_fixture");
         LOG.info("DC_SMOKE_LOADOUT role={} fixture={} installedJars=true", role, fixture);
         ClientTickEvents.END_CLIENT_TICK.register(this::tickClient);
@@ -113,7 +116,7 @@ public final class SmokeClient implements ClientModInitializer {
             if (++idleMenuTicks < 40) return;
             if (packChecked) {
                 var texture = client.getResourceManager().getResource(PackProbe.TEXTURE).orElseThrow();
-                if (!texture.sourcePackId().equals("discoverycore")) return;
+                if (!texture.sourcePackId().equals("vanilla")) return;
                 PackProbe.checkTexture(client, role, false);
                 LOG.info("DC_SMOKE_PACK_RESTORED bundled=true");
             }
@@ -153,36 +156,31 @@ public final class SmokeClient implements ClientModInitializer {
         String block = BuiltInRegistries.BLOCK.getKey(state.getBlock()).toString();
         String item = BuiltInRegistries.ITEM.getKey(stack.getItem()).toString();
         if (role.equals("upgraded")) {
-            if (!usedRelay && client.gui.screen() == null && exists("upgraded-use") && state.hasProperty(BlockStateProperties.LIT)
-                    && state.getValue(BlockStateProperties.LIT) && !stack.isEmpty()) {
+            if (!usedRelay && client.gui.screen() == null && exists("upgraded-use") && hasPart(client, Blocks.SEA_LANTERN) && !stack.isEmpty()) {
                 usedRelay = true;
                 LOG.info("DC_SMOKE_UPGRADE_USE block={} item={} count={} position={}", block, item, stack.getCount(), client.player.blockPosition());
                 use(client, RELAY);
             }
             return;
         }
-        if (!presented && exists("inspect") && ticks % 5 == 0 && !stack.isEmpty() && !state.isAir()) {
-            if (role.equals("viewer") && (!block.equals("discoverycore:indicator") || !item.equals("discoverycore:token"))) {
+        if (!presented && exists("inspect") && ticks % 5 == 0 && hasPart(client, Blocks.COPPER_BLOCK.waxed().oxidized()) && hasPart(client, Blocks.GOLD_BLOCK) && !stack.isEmpty() && !state.isAir()) {
+            if (role.equals("viewer") && (!block.equals("minecraft:barrier") || !item.equals("minecraft:prismarine_crystals"))) {
                 throw new IllegalStateException("Unexpected projected content " + block + " / " + item);
             }
-            if (!Set.of("discoverycore:indicator", REAL_BLOCK).contains(block)
-                    || !Set.of("discoverycore:token", REAL_ITEM).contains(item)) {
+            if (!Set.of("minecraft:barrier", REAL_BLOCK).contains(block)
+                    || !Set.of("minecraft:prismarine_crystals", REAL_ITEM).contains(item)) {
                 throw new IllegalStateException("Unexpected member content " + block + " / " + item);
             }
-            var models = client.getModelManager().getBlockStateModelSet();
-            var blockModel = models.get(state);
             var itemModel = new ItemStackRenderState();
             client.getItemModelResolver().updateForLiving(itemModel, stack, ItemDisplayContext.GUI, client.player);
             var itemMaterial = itemModel.pickParticleMaterial(client.level.getRandom());
-            Identifier blockTexture = blockModel.particleMaterial().sprite().contents().name();
             Identifier itemTexture = itemMaterial == null ? null : itemMaterial.sprite().contents().name();
-            if (blockModel == models.missingModel() || !Identifier.parse("discoverycore:block/indicator").equals(blockTexture)
-                    || !Identifier.parse("discoverycore:item/token").equals(itemTexture) || state.getValue(BlockStateProperties.LIT)) {
+            if (!Identifier.parse("minecraft:item/prismarine_crystals").equals(itemTexture)) {
                 throw new IllegalStateException("Missing presentation or unexpected initial state");
             }
             presented = true;
-            LOG.info("DC_SMOKE_PRESENT role={} block={} item={} blockTexture={} itemTexture={} initialLit=false connectionMs={}",
-                    role, block, item, blockTexture, itemTexture, (System.nanoTime() - started) / 1_000_000);
+            LOG.info("DC_SMOKE_PRESENT role={} block={} item={} coil=waxed_oxidized_copper contacts=gold_block itemTexture={} initialLit=false connectionMs={}",
+                    role, block, item, itemTexture, (System.nanoTime() - started) / 1_000_000);
         }
         if (!presented) return;
         if (PackProbe.URL != null && !packChecked && exists("inspect-pack") && client.gui.overlay() == null) {
@@ -197,17 +195,27 @@ public final class SmokeClient implements ClientModInitializer {
             usedRelay = true;
             use(client, RELAY);
         }
-        if (!finalObserved && state.hasProperty(BlockStateProperties.LIT) && state.getValue(BlockStateProperties.LIT)) {
+        if (!finalObserved && hasPart(client, Blocks.SEA_LANTERN)) {
             finalObserved = true;
             captureAfter = ticks + 40;
             LOG.info("DC_SMOKE_SHARED_UPDATE role={} lit=true", role);
         }
         if (captureAfter > 0 && ticks >= captureAfter && client.gui.screen() == null && client.gui.overlay() == null) {
-            if (!state.getValue(BlockStateProperties.LIT)) throw new IllegalStateException("Relay reverted before capture");
+            if (!hasPart(client, Blocks.SEA_LANTERN)) throw new IllegalStateException("Relay reverted before capture");
             captureAfter = 0;
             Screenshot.grab(client.gameDirectory, role + "-relay.png",
                     client.gameRenderer.mainRenderTarget(), 1, message -> LOG.info("DC_SMOKE_SCREENSHOT role={} {}", role, message.getString()));
         }
+    }
+
+    private static boolean hasPart(Minecraft client, Block material) {
+        for (var entity : client.level.entitiesForRendering()) {
+            if (entity instanceof net.minecraft.world.entity.Display.BlockDisplay display
+                    && display.position().distanceToSqr(Vec3.atCenterOf(RELAY)) < 1
+                    && display.blockRenderState() != null && display.blockRenderState().blockState().is(material))
+                return true;
+        }
+        return false;
     }
 
     private static void use(Minecraft client, BlockPos pos) {
@@ -228,6 +236,12 @@ public final class SmokeClient implements ClientModInitializer {
             } catch (IOException e) {
                 throw new IllegalStateException("Loopback bind failed", e);
             }
+        }
+        ServerPlayer vanilla = server.getPlayerList().getPlayerByName("DCVanilla");
+        if (vanilla != null && vanilla.connection.hasClientLoaded()) vanillaTicks++;
+        if (vanilla != null && vanillaTicks == 1) preparePlayer(vanilla, server.overworld(), 0.5, 3.3, 180f);
+        if (vanilla != null && vanillaTicks == 340) {
+            LOG.info("DC_SMOKE_VANILLA_CONNECTED loadedTicks={} players={}", vanillaTicks, server.getPlayerCount());
         }
         ServerPlayer viewer = server.getPlayerList().getPlayerByName("DCViewer");
         ServerPlayer member = server.getPlayerList().getPlayerByName("DCMember");

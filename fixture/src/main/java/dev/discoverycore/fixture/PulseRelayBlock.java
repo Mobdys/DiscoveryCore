@@ -1,7 +1,6 @@
 package dev.discoverycore.fixture;
 
 import dev.discoverycore.api.DiscoveryCoreApi;
-import dev.discoverycore.visual.VisualPalette;
 import eu.pb4.polymer.core.api.block.PolymerBlock;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.world.level.block.Block;
@@ -18,7 +17,7 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.Level;
 
-final class PulseRelayBlock extends Block implements PolymerBlock {
+final class PulseRelayBlock extends Block implements PolymerBlock, eu.pb4.polymer.virtualentity.api.BlockWithElementHolder {
     PulseRelayBlock(BlockBehaviour.Properties settings) {
         super(settings);
         registerDefaultState(defaultBlockState().setValue(BlockStateProperties.LIT, false));
@@ -31,7 +30,13 @@ final class PulseRelayBlock extends Block implements PolymerBlock {
 
     @Override
     public BlockState getPolymerBlockState(BlockState state, PacketContext context) {
-        return VisualPalette.INDICATOR.defaultBlockState().setValue(BlockStateProperties.LIT, state.getValue(BlockStateProperties.LIT));
+        return net.minecraft.world.level.block.Blocks.BARRIER.defaultBlockState();
+    }
+
+    @Override
+    public eu.pb4.polymer.virtualentity.api.ElementHolder createElementHolder(net.minecraft.server.level.ServerLevel world,
+                                                                              BlockPos pos, BlockState state) {
+        return new RelayDisplay(state);
     }
 
     @Override

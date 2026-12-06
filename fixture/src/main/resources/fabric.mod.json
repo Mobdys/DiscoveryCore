@@ -7,14 +7,25 @@
   "license": "Apache-2.0",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.discoverycore.fixture.DiscoveryFixture"],
-    "client": ["dev.discoverycore.fixture.client.DiscoveryFixtureClient"]
+    "main": [
+      "dev.discoverycore.fixture.DiscoveryFixture"
+    ],
+    "client": [
+      "dev.discoverycore.fixture.client.DiscoveryFixtureClient"
+    ]
   },
   "depends": {
     "minecraft": "26.3",
     "java": ">=25",
-    "discoverycore": "*",
     "polymer-core": "0.18.8+26.3",
-    "fabric-api": "*"
+    "fabric-api": "*",
+    "polymer-virtual-entity": "0.18.8+26.3",
+    "discovery_wire": "${version}"
+  },
+  "suggests": {
+    "discoverycore": "0.1.0-alpha.2"
+  },
+  "breaks": {
+    "discoverycore": "<0.1.0-alpha.2"
   }
 }

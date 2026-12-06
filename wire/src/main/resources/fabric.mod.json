@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "discovery_wire",
+  "version": "${version}",
+  "name": "DiscoveryCore adapter protocol",
+  "license": "Apache-2.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.discoverycore.protocol.HandshakePackets"
+    ],
+    "client": [
+      "dev.discoverycore.client.DiscoveryCoreClient"
+    ]
+  }
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.0-alpha.2
+
+- Allow vanilla Minecraft 26.3 viewers. Preserve feature gating through the optional adapter protocol.
+- Render the example relay with eight server-managed display elements and retain existing world and inventory IDs.
+- Require Polymer on the server for vanilla projections.
+
 ## 0.1.0-alpha.1 · 2026-12-06
 
 - Established the Minecraft 26.3 and Java 25 build, separate core and fixture artifacts, Gradle wrapper and GitHub Actions jobs.

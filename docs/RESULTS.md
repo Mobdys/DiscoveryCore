@@ -1,4 +1,14 @@
-# Minecraft 26.3 release test
+# Minecraft 26.3 test results
+
+## Alpha.2 server-side installation, December 6, 2026
+
+A stock Minecraft Java Edition 26.3 client joined the loopback Overworld hosted by an integrated Fabric server. Its profile had no Fabric Loader, mods or server resource pack. It remained in play for 340 loaded server ticks alongside the host and a fixture user. Its F2 screenshot shows the activated relay with copper layers, a glowing coil and two gold contacts. The server keeps the real fixture block and sends a collision shape plus eight block displays. [Game run report](evidence/26.3/server-only-alpha2.json)
+
+Two instrumented remote clients also shared the world without installing DiscoveryCore. The viewer operated an ordinary lever and received a denial when using the relay. The fixture user activated it and received the private pulse. Both saw the state change. One accepted the optional pack and the other declined. The original viewer rejoined with the fixture, retained the original token and switched the same relay off. All five game processes exited successfully.
+
+The separate dedicated-server launch reached Minecraft's EULA prompt. The multiplayer gameplay observations above used the integrated server. These tests cover the example adapter and do not establish compatibility with unrelated content mods or capacity at 100 concurrent players.
+
+## Historical alpha.1 release test
 
 On December 5 and 6, 2026, two remote Minecraft Java Edition 26.3 clients played in one Overworld on a loopback Fabric server. One had the fixture and one had only the shared runtime. The player with the smaller installation then exited, added the fixture and rejoined in a fresh process. The same player could now operate the existing relay. The December 6 run used the release JARs in each profile's `mods` directory and added the optional pack experiment. [Installed JARs and pack transfer](evidence/26.3/installed-jar-pack-report.json) · [Earlier run with bundled textures](evidence/26.3/smoke-report.json)
 

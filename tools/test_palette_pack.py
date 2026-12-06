@@ -46,7 +46,7 @@ class PaletteTest(unittest.TestCase):
             license_file, = [p for p in archive.namelist() if p.startswith("licenses/")]
             self.assertEqual((self.assets / "LICENSE").read_bytes(), archive.read(license_file))
             self.assertEqual(set(archive.namelist()), {"pack.mcmeta", "CREDITS.txt", license_file,
-                                                      "assets/discoverycore/textures/item/token.png"})
+                                                      "assets/minecraft/textures/item/prismarine_crystals.png"})
 
     def test_all_scanline_filters_map_to_identical_pixel_data(self):
         previous = bytes(64)

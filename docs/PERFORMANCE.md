@@ -10,4 +10,4 @@ Every 200 ticks the mod logs observed TPS from tick-start intervals, mean millis
 python scripts/compare_runs.py baseline/logs/latest.log candidate/logs/latest.log
 ```
 
-The comparator discards the first three tick windows by default, then reports median window metrics. It reports join samples separately across all completed connections. For tail latency and regression diagnosis retain the original logs and use JFR or a profiler during separate runs. The two-client smoke experiment measures correctness. It supplies no 100-player capacity estimate.
+The comparator discards the first three tick windows by default, then reports median window metrics. It reports join samples separately across all completed connections. For tail latency and regression diagnosis retain the original logs and use JFR or a profiler during separate runs. The optional benchmark JAR has been compiled. Dedicated-server execution and comparative workload measurements remain open. The two-client smoke experiment measures correctness.

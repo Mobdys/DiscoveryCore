@@ -103,12 +103,18 @@ class PaletteTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.compile()
 
-    @unittest.skipIf(os.name == "nt", "Windows symlink creation requires system privileges")
-    def test_symlink_stays_under_asset_root(self):
-        outside = self.root / "external.png"
-        outside.write_bytes(png(self.raw))
-        (self.assets / "link.png").symlink_to(outside)
-        self.entry["file"] = "link.png"
+    def test_directory_link_stays_under_asset_root(self):
+        outside = self.root / "external"
+        outside.mkdir()
+        (outside / "sprite.png").write_bytes(png(self.raw))
+        link = self.assets / "art"
+        if os.name == "nt":
+            # Windows junctions exercise resolved directory traversal without elevated privileges.
+            from _winapi import CreateJunction
+            CreateJunction(str(outside), str(link))
+        else:
+            link.symlink_to(outside, target_is_directory=True)
+        self.entry["file"] = "art/sprite.png"
         with self.assertRaises(ValueError):
             self.compile()
 

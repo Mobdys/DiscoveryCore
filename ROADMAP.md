@@ -3,7 +3,7 @@
 | Phase | Evidence required to advance |
 | --- | --- |
 | 1. Protocol and connectivity | Verified on 26.3. Two remote clients shared one integrated server, used separate profiles and observed the same relay. [Game results](docs/RESULTS.md) |
-| 2. Basic content | In progress. A two-state block, an item, and reinstalling with a new capability passed the real-client test. The pack compiler handles licensed static textures. Next cover recipe visibility and authoritative crafting, inventory transfers, reconnect after mod removal and live resource-pack delivery. |
+| 2. Basic content | In progress. A two-state block, an item, installing the fixture on reconnect, and optional texture-pack acceptance and refusal passed the real-client test. Next cover recipe visibility and authoritative crafting, inventory transfers, and reconnect after mod removal. |
 | 3. Advanced content | Per-entity spawn/tracking adapters, bounded update data, custom menus with slot validation, sound/particle codecs and stable state ordering. |
 | 4. Dimensions | Guard login, portals, pending teleport, respawn and logout. Test recovery from an inaccessible saved dimension and record a currently available Fabric build before testing Twilight Forest. |
 | 5. Complex mods | Define transform hierarchies and tracking budgets for mechanical assemblies. Test against a pinned real Create installation. Audit AE2 terminal requests, storage mutation, rollback and menu lifecycle separately. |

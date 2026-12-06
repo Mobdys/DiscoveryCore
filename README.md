@@ -28,6 +28,6 @@ Use `gradlew.bat` on Windows and point `JAVA_HOME` to a JDK 25. Gradle 9.8.2 and
 
 ## What is supported
 
-The reference adapter covers a two-state block, one item and one private play packet. The core negotiates session capabilities, checks versions and dependencies, exposes a server-side feature API and classifies installed mods. Display assets for the example ship in the core. An optional offline tool builds a bounded texture pack from explicitly licensed assets. A new machine, menu, dimension or renderer requires its own compatibility evidence. [Protocol](docs/PROTOCOL.md) · [Asset compiler](docs/RESOURCE_PACKS.md) · [Upstream research](docs/FEASIBILITY.md)
+The reference adapter covers a two-state block, one item and one private play packet. The core negotiates session capabilities, checks versions and dependencies, exposes a server-side feature API and classifies installed mods. Display assets for the example ship in the core. An optional tool builds a bounded texture pack from explicitly licensed assets. The real-client test covers accepting and declining the same pack while playing together. A new machine, menu, dimension or renderer requires its own compatibility evidence. [Protocol](docs/PROTOCOL.md) · [Asset compiler](docs/RESOURCE_PACKS.md) · [Upstream research](docs/FEASIBILITY.md)
 
 Original code and artwork are licensed under Apache-2.0. DiscoveryCore is an independent community project. [License](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md)

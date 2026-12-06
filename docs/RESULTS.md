@@ -1,11 +1,12 @@
 # Minecraft 26.3 release test
 
-On 2026-12-05 two remote Minecraft Java Edition 26.3 clients played in one Overworld on a loopback Fabric server. One had the fixture and one had only the shared runtime. The player with the smaller installation then exited, added the fixture and rejoined in a fresh process. The same player could now operate the existing relay. [Recorded game events and process exit codes](evidence/26.3/smoke-report.json)
+On December 5 and 6, 2026, two remote Minecraft Java Edition 26.3 clients played in one Overworld on a loopback Fabric server. One had the fixture and one had only the shared runtime. The player with the smaller installation then exited, added the fixture and rejoined in a fresh process. The same player could now operate the existing relay. The December 6 run used the release JARs in each profile's `mods` directory and added the optional pack experiment. [Installed JARs and pack transfer](evidence/26.3/installed-jar-pack-report.json) · [Earlier run with bundled textures](evidence/26.3/smoke-report.json)
 
 | Check | Observed result |
 | --- | --- |
 | Independent connections | An integrated server and its host player ran in one JVM. Each remote player ran in a separate JVM. The host observed all three players in the Overworld simultaneously. The viewer matched zero entries required by the fixture, the member matched two. |
 | Initial presentation | Each remote client resolved the unlit block as `discoverycore:indicator` and the inventory item as `discoverycore:token`. The client renderer selected the expected block and item sprites. |
+| Optional texture pack | The viewer accepted the 12,292-byte sample, the member declined, and the local HTTP server recorded exactly one download. The server received both terminal responses. Each client resolved the expected lit texture with its own SHA-256. After the viewer disconnected, its bundled texture became active again. |
 | Ordinary interaction | The viewer switched a vanilla lever on. The server recorded its powered state. |
 | Fixture interaction | The server denied the viewer's relay click. The member toggled the same relay on, received its private pulse packet and saw the activation message. Both clients saw the lit state. |
 | Frame capture | Both 800 × 480 framebuffer captures show the amber relay and the token. The viewer's frame includes the fixture requirement message. The member's frame includes the activation message. |
@@ -17,15 +18,15 @@ On 2026-12-05 two remote Minecraft Java Edition 26.3 clients played in one Overw
 
 The game used Fabric Loader 0.20.1, Fabric API 0.169.0+26.3 and DiscoveryCore 0.1.0-alpha.1. The host, member and returning viewer loaded Discovery Fixture and Polymer Core 0.18.8+26.3. The original viewer had neither. All processes loaded the test probe described in the [test procedure](TESTING.md).
 
-The build used Gradle 9.8.2, Loom 1.19.4 and Temurin JDK 25.0.5.1. The recorded game run used the Minecraft launcher's Microsoft OpenJDK 25.0.1 on Windows with Vulkan and a GeForce RTX 3060 Ti. Some earlier graphical runs exited during native startup or shutdown. The recorded run completed every gameplay check and exited cleanly on this configuration.
+The build used Gradle 9.8.2, Loom 1.19.4 and Temurin JDK 25.0.5.1. The recorded game runs used the Minecraft launcher's Microsoft OpenJDK 25.0.1 on Windows with Vulkan and a GeForce RTX 3060 Ti. An earlier pack trial completed gameplay but the viewer exited abnormally inside the graphics driver while recompiling pipelines during shutdown. The harness now waits for the resource reload to finish before closing that client. The December 6 release run completed every gameplay check and all four processes exited cleanly.
 
 ```powershell
 .\gradlew.bat build :smoke:prepareSmoke
 python -m unittest discover -s tools -p "test_*.py"
-python scripts/smoke.py --prepared --java "<path-to-Minecraft-Java-25>/bin/java.exe" --graphics vulkan --timeout 120
+python scripts/smoke.py --prepared --java "<path-to-Minecraft-Java-25>/bin/java.exe" --graphics vulkan --timeout 100 --test-pack
 ```
 
-Nine Java tests passed. They cover manifest decoding and bounds, duplicate and malformed entries, independent connection state, version and nonce mismatches, and revocation after an out-of-order message. Six texture compiler tests passed. Windows skipped one test because the account could not create a symbolic link. The sample manifest produced a 12,292-byte resource pack for format 97.1. Live pack delivery is a separate test.
+Nine Java tests passed. They cover manifest decoding and bounds, duplicate and malformed entries, independent connection state, version and nonce mismatches, and revocation after an out-of-order message. All seven texture compiler tests passed, including one that exercises a Windows directory junction leaving the allowed asset root. The 26.3 pack format is 97.1. The clean local Git checkout built successfully using the Gradle wrapper and previously downloaded dependencies. The distributed core and fixture JARs have the same SHA-256 digests as the files loaded by the December 6 game processes.
 
 ## Coverage
 

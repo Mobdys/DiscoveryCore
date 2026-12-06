@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "process": "host",
+      "line": "[09:58:54] [Server thread/INFO] (DiscoverySmoke) DC_SMOKE_LISTENING port=60132"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:12] [Server thread/INFO] (DiscoveryCore) DiscoveryCore profile ready for DCViewer (0 matched mod entries)"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:29] [Server thread/INFO] (DiscoverySmoke) DC_SMOKE_CONCURRENT players=3 world=minecraft:overworld"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:12] [Server thread/INFO] (DiscoveryCore) DiscoveryCore profile ready for DCViewer (0 matched mod entries)"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:29] [Server thread/INFO] (DiscoveryCore) DiscoveryCore profile ready for DCMember (2 matched mod entries)"
+    },
+    {
+      "process": "viewer",
+      "line": "[09:59:05] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_LOADOUT role=viewer fixture=false installedJars=true"
+    },
+    {
+      "process": "member",
+      "line": "[09:59:22] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_LOADOUT role=member fixture=true installedJars=true"
+    },
+    {
+      "process": "viewer",
+      "line": "[09:59:29] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_PRESENT role=viewer block=discoverycore:indicator item=discoverycore:token blockTexture=discoverycore:block/indicator itemTexture=discoverycore:item/token initialLit=false connectionMs=18864"
+    },
+    {
+      "process": "member",
+      "line": "[09:59:29] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_PRESENT role=member block=discoverycore:indicator item=discoverycore:token blockTexture=discoverycore:block/indicator itemTexture=discoverycore:item/token initialLit=false connectionMs=1616"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:32] [Server thread/INFO] (DiscoverySmoke) DC_SMOKE_PACK_REPLY player=DCViewer status=SUCCESSFULLY_LOADED"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:30] [Server thread/INFO] (DiscoverySmoke) DC_SMOKE_PACK_REPLY player=DCMember status=DECLINED"
+    },
+    {
+      "process": "viewer",
+      "line": "[09:59:34] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_PACK_TEXTURE role=viewer source=server/00000000/70431b7c-a597-4b76-b560-f39f42a10201 sha256=55bf7c620239bcc77c22876ca9bd1b370cf3ac9e1dfe3409f861b5e8bbcb5058"
+    },
+    {
+      "process": "member",
+      "line": "[09:59:32] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_PACK_TEXTURE role=member source=discoverycore sha256=d9fdffa0a7708328dd139966566082ebb12f4327f48cf3536a57fc317b8e2147"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:34] [Server thread/INFO] (DiscoverySmoke) DC_SMOKE_VANILLA_LEVER powered=true"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:34] [Server thread/INFO] (discovery_fixture) DC_FIXTURE_DENIED player=DCViewer position=BlockPos{x=0, y=81, z=0}"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:34] [Server thread/INFO] (discovery_fixture) DC_FIXTURE_ACTIVATED player=DCMember position=BlockPos{x=0, y=81, z=0} lit=true"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:34] [Server thread/INFO] (DiscoverySmoke) DC_SMOKE_AUTHORITATIVE block=discovery_fixture:pulse_relay item=discovery_fixture:relay_token lit=true activePlayers=3"
+    },
+    {
+      "process": "member",
+      "line": "[09:59:34] [Render thread/INFO] (discovery_fixture/client) DC_FIXTURE_PULSE position=BlockPos{x=0, y=81, z=0} lit=true"
+    },
+    {
+      "process": "member",
+      "line": "[09:59:34] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_SHARED_UPDATE role=member lit=true"
+    },
+    {
+      "process": "viewer",
+      "line": "[09:59:34] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_SHARED_UPDATE role=viewer lit=true"
+    },
+    {
+      "process": "viewer",
+      "line": "[09:59:36] [IO-Worker-1/INFO] (DiscoverySmoke) DC_SMOKE_SCREENSHOT role=viewer Saved screenshot as viewer-relay.png"
+    },
+    {
+      "process": "member",
+      "line": "[09:59:37] [IO-Worker-1/INFO] (DiscoverySmoke) DC_SMOKE_SCREENSHOT role=member Saved screenshot as member-relay.png"
+    },
+    {
+      "process": "host",
+      "line": "[09:59:37] [Render thread/INFO] (Minecraft) [System] [CHAT] DCViewer left the game"
+    },
+    {
+      "process": "viewer",
+      "line": "[09:59:42] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_PACK_RESTORED bundled=true"
+    },
+    {
+      "process": "upgraded",
+      "line": "[09:59:55] [Render thread/INFO] (DiscoverySmoke) DC_SMOKE_LOADOUT role=upgraded fixture=true installedJars=true"
+    },
+    {
+      "process": "upgraded",
+      "line": "[10:00:02] [Render thread/INFO] (DiscoveryCore) DiscoveryCore handshake complete"
+    },
+    {
+      "process": "host",
+      "line": "[10:00:02] [Server thread/INFO] (DiscoverySmoke) DC_SMOKE_UPGRADED_TERRAIN_READY position=BlockPos{x=0, y=80, z=3} inventory=1 discovery_fixture:relay_token"
+    },
+    {
+      "process": "host",
+      "line": "[10:00:02] [Server thread/INFO] (discovery_fixture) DC_FIXTURE_ACTIVATED player=DCViewer position=BlockPos{x=0, y=81, z=0} lit=false"
+    },
+    {
+      "process": "host",
+      "line": "[10:00:02] [Server thread/INFO] (DiscoverySmoke) DC_SMOKE_UPGRADED samePlayer=true realTokens=1 lit=false"
+    },
+    {
+      "process": "upgraded",
+      "line": "[10:00:02] [Render thread/INFO] (discovery_fixture/client) DC_FIXTURE_PULSE position=BlockPos{x=0, y=81, z=0} lit=false"
+    }
+  ],
+  "resourcePack": {
+    "sha1": "6fc623021ac39445b8310b2c230802eb91cc1c2b",
+    "completedDownloads": 1
+  },
+  "processExitCodes": {
+    "viewer": 0,
+    "host": 0,
+    "member": 0,
+    "upgraded": 0
+  }
+}

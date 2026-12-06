@@ -22,13 +22,17 @@ The command creates a new flat test world in an isolated game directory. A third
 | DCViewer | Core and its dependencies | Receives projected content, uses a vanilla lever and attempts to activate the relay |
 | DCMember | Core, fixture and the fixture's dependencies | Activates the relay and receives the fixture-specific pulse |
 
-All three processes also load the observation mod. It registers lifecycle callbacks and introduces no block, item, model, network codec or network receiver. It invokes the vanilla sequenced block-interaction path on each remote client. Small files in the run directory order the test steps. World and inventory synchronization, interactions, handshake and payload delivery use Minecraft networking.
+The harness copies the built core and fixture JARs into each fresh profile's `mods` directory according to this table. The probe checks their origin through Fabric Loader. Loom supplies the game and dependencies. All processes also load the observation mod. It records lifecycle events and, in the optional pack scenario, observes vanilla resource-pack acknowledgements. It invokes the vanilla sequenced block-interaction path on each remote client. Small files in the run directory order the test steps. World and inventory synchronization, interactions, handshake and payload delivery use Minecraft networking.
 
 The harness waits for both server-side profiles and both players in the same world before interacting. It checks block and item identifiers, verifies that the client renderer resolves both baked models and particle sprites, and captures the final game frame from each remote client. It verifies a normal lever interaction, denial of the viewer's relay click, success of the member's click, the member's received pulse, and agreement about the lit block state on both clients. The final server assertions inspect the original fixture block and the two authoritative one-token stacks. A pass requires every observation and both PNG files. The screenshots are available for visual inspection. No pixel comparison with a reference image is performed.
 
 Each invocation prints its evidence directory, normally under `smoke/build/runs/session-*`. It contains a JSON report, separate process logs, local worlds and screenshots. `--output DIRECTORY` selects a different parent. `--timeout SECONDS` changes the wait per stage. To separate dependency resolution from the live run, use `./gradlew :smoke:prepareSmoke`, then `python scripts/smoke.py --prepared` on the same machine.
 
 A failed preparation or a missing display returns an error. A previous run cannot satisfy the checks for a fresh run. The script shuts down only its own processes. Keep evidence from failures alongside the successful report when diagnosing regressions.
+
+## Optional pack acceptance and refusal
+
+Run `python scripts/smoke.py --test-pack` to add a real resource-pack transfer to the same scenario. The harness builds the example ZIP, serves that single file on IPv4 loopback, and sends a vanilla optional pack offer. Only the disposable viewer profile has its test server's pack preference enabled. The member's profile declines. The harness checks the server's responses, the number of completed HTTP downloads and the SHA-256 of the lit texture returned by each client's active resource manager. The source PNG and the compiler-normalized PNG have identical artwork and distinct file digests. The relay and access checks run with those preferences in effect. On disconnect the viewer waits for the bundled texture to become active again before exiting. A successful run also requires zero exit codes from all game processes.
 
 ## Interpreting coverage
 

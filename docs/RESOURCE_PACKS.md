@@ -39,6 +39,6 @@ require-resource-pack=false
 
 Restart the server and let each client use the standard pack prompt. Update the digest and hosted file together when publishing a new ZIP. The compiler also prints SHA-256 for independent integrity checks. The sample sets both the minimum and maximum resource pack format to 97.1 for Minecraft 26.3.
 
-The 256 KiB cap covers each artifact produced by this compiler. Minecraft controls downloads, user consent, disk cache retention and loading. DiscoveryCore does not currently intercept arbitrary server pack URLs, enforce a global client cache quota or verify that a remote ZIP was built with this tool. This milestone validates offline generation. Testing an operator-hosted download in-game is a separate check. The fixture's built-in palette works without external hosting.
+The 256 KiB cap covers each artifact produced by this compiler. Minecraft controls downloads, user consent, disk cache retention and loading. Arbitrary third-party pack URLs and the size of Minecraft's global cache fall outside the compiler's controls. The fixture's built-in palette works without external hosting. The optional loopback scenario exercises both acceptance and refusal with real Minecraft clients. An operator's public HTTPS endpoint and cache policy require their own deployment checks. [Game test procedure](TESTING.md)
 
 Run the pack tests with `python -m unittest discover -s tools -p "test_*.py"`.

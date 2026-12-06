@@ -26,6 +26,6 @@ python -m unittest discover -s tools -p "test_*.py"
 python scripts/smoke.py
 ```
 
-Linux ve macOS için derleme komutu `./gradlew build` şeklindedir. JAR dosyaları `core/build/libs` ve `fixture/build/libs` altında oluşur. Oyun içi deney için Minecraft 26.3'ü çalıştırabilen bir grafik ortamı gerekir. [Test kılavuzu](docs/TESTING.md)
+Linux ve macOS için derleme komutu `./gradlew build` şeklindedir. JAR dosyaları `core/build/libs` ve `fixture/build/libs` altında oluşur. Oyun içi deney için Minecraft 26.3'ü çalıştırabilen bir grafik ortamı gerekir. İsteğe bağlı doku paketini de sınamak için `python scripts/smoke.py --test-pack` komutunu kullanın. Bu deneyde bir oyuncu paketi kabul etti, diğeri reddetti ve ikisi de aynı rölenin durumunu gördü. [Test kılavuzu](docs/TESTING.md)
 
 Bu sürümün kapsamı örnek blok, eşya ve özel paketle sınırlıdır. Create, Twilight Forest, Ad Astra, Botania, AE2, Origins ve The Aether desteği için gerçek sürüm ve adaptör testleri gerekir. 100 mod ve 100 oyuncu uzun vadeli ölçüm hedefleridir. Özgün kaynak kodları ve görseller Apache-2.0 lisanslıdır. [Yol haritası](ROADMAP.md) · [Lisans](LICENSE)

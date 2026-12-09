@@ -21,6 +21,6 @@
     "discovery_wire": "${version}"
   },
   "breaks": {
-    "discovery_fixture": "<0.2.0-alpha.1"
+    "discovery_fixture": "<0.2.0-beta.1"
   }
 }

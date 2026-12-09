@@ -12,7 +12,7 @@ On Windows x64 add `--vanilla-home PATH` pointing to a launcher installation con
 
 Never upgrade an existing 26.3 server in place. Always test 26.4 dedicated servers in a separate disposable directory, separate port, and fresh or backed-up world:
 
-1. Place `fabric-api-0.169.3+26.4.jar`, `polymer-bundled-0.19.0+26.4-rc-1.jar` (or newer stable `+26.4`), `discoverycore-0.2.0-alpha.1.jar`, and any desired adapter JARs (`discovery-fixture`, `discovery-adapter-plush-teddy`, `discovery-adapter-nether-ores`) alongside separately obtained third-party mod JARs into the disposable server's `mods/` directory.
+1. Place `fabric-api-0.169.3+26.4.jar`, `polymer-bundled-0.19.0+26.4-rc-1.jar` (or newer stable `+26.4`), `discoverycore-0.2.0-beta.1.jar`, and any desired adapter JARs (`discovery-fixture`, `discovery-adapter-plush-teddy`, `discovery-adapter-nether-ores`) alongside separately obtained third-party mod JARs into the disposable server's `mods/` directory.
 2. Run `/discoverycore audit` and `/discoverycore catalog` from the server console to confirm zero unadapted synced registries before admitting unmodified vanilla 26.4 clients.
 3. Verify unadapted control rejection separately from adapted vanilla admission, cooperating modded client handshake (`READY`), action gating (`DC_ADAPTER_DENIED` vs `DC_ADAPTER_ALLOWED`), ordinary vanilla interactions, and authoritative `.mca`/`.dat` persistence after `save-all flush` and `stop`.
 

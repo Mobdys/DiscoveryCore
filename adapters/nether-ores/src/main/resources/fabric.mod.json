@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "discovery_adapter_nether_ores",
+  "version": "${version}",
+  "name": "DiscoveryCore Adapter: Nether and End Ores",
+  "description": "External DiscoveryCore compatibility adapter for Skniro's Nether and End Ores on Minecraft 26.4.",
+  "license": "Apache-2.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "dev.discoverycore.adapter.netherores.NetherOresAdapter"
+    ]
+  },
+  "depends": {
+    "minecraft": "26.4",
+    "java": ">=25",
+    "fabric-api": ">=0.169.3+26.4",
+    "discovery_wire": "${version}"
+  },
+  "suggests": {
+    "discoverycore": ">=0.2.0-alpha.1",
+    "nether_ores_reborn": "*",
+    "polymer-core": ">=0.19.0"
+  },
+  "custom": {
+    "discoverycore:category": "LIBRARY"
+  }
+}

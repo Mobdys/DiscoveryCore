@@ -1,0 +1,50 @@
+{
+  "date": "2026-12-09",
+  "serverType": "dedicated",
+  "versions": {
+    "minecraft": "26.4",
+    "protocol": 778,
+    "worldVersion": 5136,
+    "resourcePackFormat": [
+      104,
+      0
+    ],
+    "java": "25.0.5",
+    "gradle": "9.8.2",
+    "loom": "1.19.7",
+    "fabricLoader": "0.20.1",
+    "fabricApi": "0.169.3+26.4",
+    "polymer": "0.19.0+26.4-rc-1 (upstream RC; stable +26.4 not yet published as of 2026-12-09)",
+    "discoverycore": "0.2.0-alpha.1",
+    "discoveryFixture": "0.2.0-alpha.1"
+  },
+  "serverStarted": true,
+  "vanillaJoined": true,
+  "stayedConnectedAfter300Ticks": true,
+  "vanillaExitCode": 0,
+  "serverExitCode": 0,
+  "savedRelayBlock": true,
+  "savedRelayToken": true,
+  "polymerRcObservation": "Polymer 0.19.0+26.4-rc-1 logged a non-fatal missing-mixin-target warning for net/minecraft/network/protocol/game/ClientboundCommandsPacket due to 26.4 stable command packet refactoring.",
+  "relevantServerLog": [
+    "[17:31:22] [main/INFO]: Loading Minecraft 26.4 with Fabric Loader 0.20.1",
+    "[17:31:23] [main/WARN]: Error loading class: net/minecraft/network/protocol/game/ClientboundCommandsPacket$ArgumentNodeStub (java.lang.ClassNotFoundException: net/minecraft/network/protocol/game/ClientboundCommandsPacket$ArgumentNodeStub)",
+    "[17:31:23] [main/WARN]: @Mixin target net/minecraft/network/protocol/game/ClientboundCommandsPacket$ArgumentNodeStub was not found polymer-core.mixins.json:command.ArgumentNodeStubMixin from mod polymer-core",
+    "WARNING: A terminally deprecated method in sun.misc.Unsafe has been called",
+    "WARNING: Please consider reporting this to the maintainers of class org.joml.MemUtil$MemUtilUnsafe",
+    "WARNING: sun.misc.Unsafe::objectFieldOffset will be removed in a future release",
+    "[17:31:29] [Worker-Main-9/ERROR]: No key layers in MapLike[{}]",
+    "[17:31:30] [Server thread/WARN]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!",
+    "[17:31:30] [Server thread/WARN]: The server will make no attempt to authenticate usernames. Beware.",
+    "[17:31:30] [Server thread/WARN]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.",
+    "[17:31:30] [Server thread/WARN]: To change this, set \"online-mode\" to \"true\" in the server.properties file.",
+    "[17:31:31] [Server thread/INFO]: DiscoveryCore cataloged 57 mods: {CONTENT=1, UNKNOWN=13, LIBRARY=43}",
+    "[17:31:44] [Server thread/INFO]: DCVanillaDed[/127.0.0.1:60025] logged in with entity id 1 at (-9.5, -60.0, -8.5)",
+    "[17:31:44] [Server thread/INFO]: System chat: DCVanillaDed joined the game",
+    "[17:31:44] [Server thread/INFO]: System chat: Gave 1 [Relay Token] to DCVanillaDed",
+    "[17:31:44] [Server thread/INFO]: System chat: Teleported DCVanillaDed to 0.500000, -60.000000, 4.500000",
+    "[17:32:01] [Server thread/INFO]: System chat: VIEWER",
+    "[17:32:02] [Server thread/INFO]: DCVanillaDed lost connection: Disconnected",
+    "[17:32:02] [Server thread/INFO]: System chat: DCVanillaDed left the game"
+  ]
+}

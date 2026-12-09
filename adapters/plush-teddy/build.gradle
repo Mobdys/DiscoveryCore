@@ -1,0 +1,13 @@
+base.archivesName = 'discovery-adapter-plush-teddy'
+
+dependencies {
+    implementation project(':wire')
+    include project(':wire')
+    implementation project(':core')
+    implementation "eu.pb4:polymer-core:${polymer_version}"
+    implementation "eu.pb4:polymer-virtual-entity:${polymer_version}"
+}
+
+tasks.withType(Jar).configureEach {
+    from(rootProject.file('fixture/licenses')) { into 'META-INF/licenses' }
+}

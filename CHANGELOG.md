@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0-alpha.1 · 2026-12-09 (26.4 development branch)
+
+- Ported all modules, Loom (`1.19.7`), Fabric API (`0.169.3+26.4`), test harnesses, and resource pack compiler (`[104, 0]`) to Minecraft Java Edition **26.4** (using `CommandPermissionLevels.LEVEL_GAMEMASTERS` for 26.4 codec-serialized commands and SDL 3 window targeting in `scripts/vanilla_client.py`). Polymer is currently pinned to upstream RC `0.19.0+26.4-rc-1` pending a stable `+26.4` Polymer release.
+- Added `RegistryAudit`, `/discoverycore audit`, and read-only `CONFIGURATION`-phase diagnostics that report exact unadapted synced registries and required Fabric Mod Protocols without disabling Fabric Registry Sync.
+- Registered an optional Fabric Mod Protocol (`discoverycore`, empty client/server requirements) while keeping the `discovery_wire` v1 play handshake backward-compatible.
+- Improved `ModCatalog` to inspect all Fabric-synced registries and classify bundled Fabric/Polymer/wire/adapter libraries accurately without counting libraries as content mods.
+- Added bounded LRU `ProfileCache` (capacity 64) keyed by manifest revision and canonical matched mod IDs, and extended `DiscoveryCoreApi` with order-independent third-party adaptation helpers (`adaptBlock`, `adaptItem`, `adaptCreativeTab`, `registerModFeature`, `hasMatchedMod`).
+- Added two standalone external adapter modules (`adapters/plush-teddy` and `adapters/nether-ores`) and verified both real 26.4 Fabric content mods on a dedicated 26.4 server with concurrent stock vanilla, viewer probe, and Polymer-free cooperating modded clients.
+
 ## 0.1.0-alpha.2
 
 - Allow vanilla Minecraft 26.3 viewers. Preserve feature gating through the optional adapter protocol.

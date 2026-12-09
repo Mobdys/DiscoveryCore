@@ -37,7 +37,7 @@ resource-pack-sha1=<40 hex digits printed by the compiler>
 require-resource-pack=false
 ```
 
-Restart the server and let each client use the standard pack prompt. Update the digest and hosted file together when publishing a new ZIP. The compiler also prints SHA-256 for independent integrity checks. The sample sets both the minimum and maximum resource pack format to 97.1 for Minecraft 26.3.
+Restart the server and let each client use the standard pack prompt. Update the digest and hosted file together when publishing a new ZIP. The compiler also prints SHA-256 for independent integrity checks. The sample sets both the minimum and maximum resource pack format to `104.0` (`[104, 0]`) for Minecraft 26.4 (historical 26.3 alpha.2 used `97.1`).
 
 The 256 KiB cap covers each artifact produced by this compiler. Minecraft controls downloads, user consent, disk cache retention and loading. Arbitrary third-party pack URLs and the size of Minecraft's global cache fall outside the compiler's controls. The fixture's built-in palette works without external hosting. The optional loopback scenario exercises both acceptance and refusal with real Minecraft clients. An operator's public HTTPS endpoint and cache policy require their own deployment checks. [Game test procedure](TESTING.md)
 

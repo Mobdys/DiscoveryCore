@@ -1,6 +1,8 @@
 # DiscoveryCore protocol v1
 
-DiscoveryCore negotiates on the Minecraft 26.3 **play** connection once the client can decode its initial world and registries. The fixture supplies a representation for those registries separately. A play handshake cannot repair a configuration-stage disconnect. Fabric's registry sync and Minecraft's packet codecs continue to run.
+DiscoveryCore negotiates on the Minecraft 26.4 **play** connection once the client can decode its initial world and registries (keeping wire revision 1 backward-compatible with alpha.2). Adapters supply vanilla representations for synced registries separately. A play handshake cannot repair a configuration-stage disconnect. Fabric's registry sync and Minecraft's packet codecs continue to run.
+
+DiscoveryCore also registers an **optional** Fabric Mod Protocol (`mod:discoverycore`, empty `requireOnClient` and `requireOnServer` strings) via `fabric-mod-protocol-api-v1`. Because both requirements are empty, unmodified vanilla clients are never blocked in `CONFIGURATION`, while Fabric clients and server pings can observe DiscoveryCore's version cleanly. During `CONFIGURATION`, DiscoveryCore attaches a read-only observer (`ServerConfigurationConnectionEvents.CONFIGURE`) that logs exact unadapted synced registries and required client ModProtocols whenever a client lacking `fabric:registry/sync` is about to be rejected by Fabric Registry Sync.
 
 ## Wire format
 
@@ -20,7 +22,7 @@ A manifest carries up to 1,024 distinct IDs and fits a 30 KiB frame. IDs match `
 
 The server indexes state by play network handler. It starts in `WAIT_CHANNELS`, issues one nonce, enters `WAIT_MANIFEST`, then enters `READY` after a matching reply. A second or out-of-order reply closes the connection. After 300 ticks a connection with no advertised support becomes VIEWER with no special access. A client that accepted the challenge but failed to answer is disconnected. The server polls pending connections only. Disconnect drops all negotiated state, including exact version matches. A reconnect renegotiates from the client's current installation.
 
-The profile retains only the IDs of installed server requirements that matched exactly. `/discoverycore profile` reports the caller's own phase. Operators at permission level 2 can inspect the local server classification with `/discoverycore catalog`.
+The profile retains only the IDs of installed server requirements that matched exactly and resolves a bounded LRU `ProfileCache` (capacity 64) keyed by `(manifestVersion, sortedMatchedModIds)` so connections sharing identical capabilities reuse one immutable catalog snapshot. `/discoverycore profile` reports the caller's phase, profile fingerprint, and snapshot revision. Operators at permission level 2 (`CommandPermissionLevels.LEVEL_GAMEMASTERS`) can inspect mod classification with `/discoverycore catalog` and synced-registry readiness plus cache counters with `/discoverycore audit`.
 
 ## Implementing a feature adapter
 
@@ -41,6 +43,8 @@ Generic Minecraft actions continue through the usual handlers. This API wraps th
 
 ## Classification
 
-At server startup the catalog combines Loader environment declarations, bundled Fabric API modules, static block/item/entity namespaces and active dimension namespaces. A dimension namespace that also owns content is marked `MIXED`. Unknown conventions remain `UNKNOWN`. Libraries and optimization mods receive no automatic features. A metadata author may declare a category in its Fabric JSON `custom` object under `discoverycore:category`. Operators can override it with UTF-8 `config/discoverycore-categories.properties` entries such as `lithium=OPTIMIZATION` or `origins=GAMEPLAY`. Restart the server after editing. Valid values are `CONTENT`, `GAMEPLAY`, `DIMENSION`, `OPTIMIZATION`, `LIBRARY`, `CLIENT_ONLY`, `SERVER_ONLY`, `MIXED` and `UNKNOWN`. Classification is descriptive and grants no feature access.
+For third-party content mods that have no custom S2C packet channel, register a version-gated feature with `DiscoveryCoreApi.registerModFeature(featureId, ownerModId, requiredModIds)`, or query matched versions directly with `DiscoveryCoreApi.hasMatchedMod(player, modId)`.
 
-Fabric documents typed payload registration, game-thread dispatch and channel capability queries. [Fabric networking](https://docs.fabricmc.net/develop/networking) · [ServerPlayNetworking source](https://github.com/FabricMC/fabric-api/blob/26.3/fabric-networking-api-v1/src/main/java/net/fabricmc/fabric/api/networking/v1/ServerPlayNetworking.java)
+At server startup the catalog inspects all Fabric-synced built-in registries (`RegistryAttribute.SYNCED`) alongside Loader environment declarations, nested library containers (`fabric-api`, `polymer-bundled`, `polymer-core`, `fabricloader`), `modmenu` library badges, and active dimension namespaces. Libraries, optimization mods, and adapters marked `discoverycore:category = LIBRARY` receive no automatic gameplay features and are never counted as content mods. Valid values are `CONTENT`, `GAMEPLAY`, `DIMENSION`, `OPTIMIZATION`, `LIBRARY`, `CLIENT_ONLY`, `SERVER_ONLY`, `MIXED` and `UNKNOWN`. Classification is descriptive and grants no feature access.
+
+Fabric documents typed payload registration, game-thread dispatch and channel capability queries. [Fabric networking](https://docs.fabricmc.net/develop/networking) · [ServerPlayNetworking source](https://github.com/FabricMC/fabric-api/blob/26.4/fabric-networking-api-v1/src/main/java/net/fabricmc/fabric/api/networking/v1/ServerPlayNetworking.java)

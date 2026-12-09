@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-09",
+  "serverType": "dedicated",
+  "versions": {
+    "minecraft": "26.4",
+    "protocol": 778,
+    "worldVersion": 5136,
+    "resourcePackFormat": [
+      104,
+      0
+    ],
+    "java": "25.0.5",
+    "gradle": "9.8.2",
+    "loom": "1.19.7",
+    "fabricLoader": "0.20.1",
+    "fabricApi": "0.169.3+26.4",
+    "polymer": "0.19.0+26.4-rc-1 (upstream RC; stable +26.4 not yet published as of 2026-12-09)",
+    "discoverycore": "0.2.0-alpha.1",
+    "discoveryFixture": "0.2.0-alpha.1"
+  },
+  "thirdPartyMods": [
+    {
+      "modId": "plush_teddy",
+      "version": "1.0.0-26.4-Fabric",
+      "license": "MIT",
+      "adapterJar": "discovery-adapter-plush-teddy-0.2.0-alpha.1.jar",
+      "adaptedRegistries": {
+        "minecraft:block": 1,
+        "minecraft:item": 1,
+        "minecraft:creative_mode_tab": 1
+      }
+    },
+    {
+      "modId": "nether_ores_reborn",
+      "version": "1.2.1-26.4-Fabric",
+      "license": "MIT",
+      "adapterJar": "discovery-adapter-nether-ores-0.2.0-alpha.1.jar",
+      "adaptedRegistries": {
+        "minecraft:block": 16,
+        "minecraft:item": 16
+      }
+    }
+  ],
+  "wireProjectionNote": "Cooperating modded Fabric 26.4 client loaded without DiscoveryCore or Polymer on the client, completed handshake (READY), and performed server-authorized placements of real authoritative mod blocks. Wire visuals remain Polymer-projected for all clients until per-connection registry ID synchronization is added.",
+  "trialA_unadapted_control": {
+    "auditLine": "[17:47:08] [Server thread/INFO]: DiscoveryCore registry audit: vanilla clients rejected in CONFIGURATION (unadapted synced namespaces=nether_ores_reborn[32 entries across 2 registries: {minecraft:block=16, minecraft:item=16}], plush_teddy[2 entries across 2 registries: {minecraft:block=1, minecraft:item=1}])",
+    "configDiagnosticLogged": true,
+    "vanillaOutcome": "REJECTED_BEFORE_PLAY",
+    "disconnectLines": [
+      "[17:47:18] [Netty NIO IO #1/WARN]: DiscoveryCore configuration audit for DCVanillaCtrl: client lacks Fabric Registry Sync (fabric:registry/sync); vanilla clients rejected in CONFIGURATION (unadapted synced namespaces=nether_ores_reborn[32 entries across 2 registries: {minecraft:block=16, minecraft:item=16}], plush_teddy[2 entries across 2 registries: {minecraft:block=1, minecraft:item=1}])",
+      "[17:47:18] [Server thread/INFO]: DCVanillaCtrl (dd920021-6afc-38e5-8c51-375b479f6246) lost connection: This server requires Fabric Loader and Fabric API installed on your client!",
+      "The following registry entry namespaces may be related:",
+      "",
+      "nether_ores_reborn",
+      "plush_teddy",
+      "",
+      "",
+      "Contact the server's administrator for more information!"
+    ]
+  },
+  "trialB_adapted_real_mods": {
+    "passed": true,
+    "exitCodes": {
+      "vanilla": 0,
+      "viewer": 0,
+      "modded": 0,
+      "server": 0
+    },
+    "savedBlocks": {
+      "plush_teddy:teddy_bear_normal": true,
+      "nether_ores_reborn:diamond_ore": true,
+      "nether_ores_reborn:end_emerald_ore": true
+    },
+    "savedItems": {
+      "plush_teddy:teddy_bear_normal": true,
+      "nether_ores_reborn:diamond_ore": true,
+      "nether_ores_reborn:end_emerald_ore": true
+    },
+    "checks": {
+      "auditStartup": "[17:48:04] [Server thread/INFO]: DiscoveryCore registry audit: vanilla admission ready (3 adapted namespaces, 0 unadapted synced namespaces)",
+      "catalogStartup": "[17:48:04] [Server thread/INFO]: DiscoveryCore cataloged 60 mods: {LIBRARY=58, CONTENT=2}",
+      "vanillaJoined": "[17:48:18] [Server thread/INFO]: System chat: DCVanillaReal joined the game",
+      "viewerJoined": "[17:48:23] [Server thread/INFO]: System chat: DCViewerReal joined the game",
+      "moddedJoined": "[17:48:23] [Server thread/INFO]: System chat: DCModdedReal joined the game",
+      "moddedHandshake": "[17:48:23] [Server thread/INFO]: DiscoveryCore profile ready for DCModdedReal (2 matched mod entries, profile=v1:nether_ores_reborn,plush_teddy rev=2)",
+      "viewerVisual": "[17:48:25] [Render thread/INFO] (DiscoveryAdapterProbe) DC_ADAPTER_PROBE_VISUAL role=viewer teddyBlock=minecraft:barrier displayParts=8 brownWoolPart=true netherOre=minecraft:deepslate_diamond_ore endOre=minecraft:emerald_ore item0=minecraft:brown_wool item1=minecraft:deepslate_diamond_ore",
+      "moddedVisual": "[17:48:25] [Render thread/INFO] (DiscoveryAdapterProbe) DC_ADAPTER_PROBE_VISUAL role=modded teddyBlock=minecraft:barrier displayParts=8 brownWoolPart=true netherOre=minecraft:deepslate_diamond_ore endOre=minecraft:emerald_ore item0=minecraft:brown_wool item1=minecraft:emerald_ore",
+      "viewerActed": "[17:48:44] [Render thread/INFO] (DiscoveryAdapterProbe) DC_ADAPTER_PROBE_ACTED role=viewer actions=lever,place_teddy,place_ore",
+      "viewerDeniedTeddy": "[17:48:43] [Server thread/INFO]: DC_ADAPTER_DENIED mod=plush_teddy action=place player=DCViewerReal position=BlockPos{x=0, y=-60, z=3}",
+      "viewerDeniedOre": "[17:48:44] [Server thread/INFO]: DC_ADAPTER_DENIED mod=nether_ores_reborn action=place player=DCViewerReal position=BlockPos{x=2, y=-60, z=3}",
+      "moddedActed": "[17:48:44] [Render thread/INFO] (DiscoveryAdapterProbe) DC_ADAPTER_PROBE_ACTED role=modded actions=place_teddy,place_ore",
+      "moddedAllowedTeddy": "[17:48:44] [Server thread/INFO]: DC_ADAPTER_ALLOWED mod=plush_teddy action=place player=DCModdedReal position=BlockPos{x=-1, y=-60, z=3}",
+      "moddedAllowedOre": "[17:48:45] [Server thread/INFO]: DC_ADAPTER_ALLOWED mod=nether_ores_reborn action=place player=DCModdedReal position=BlockPos{x=-2, y=-60, z=3}",
+      "leverPowered": "[17:48:46] [Server thread/INFO]: [Not Secure] [Server] DC_VERIFY_LEVER_POWERED=true",
+      "viewerTeddyAir": "[17:48:46] [Server thread/INFO]: [Not Secure] [Server] DC_VERIFY_VIEWER_TEDDY_DENIED_AIR=true",
+      "viewerOreAir": "[17:48:46] [Server thread/INFO]: [Not Secure] [Server] DC_VERIFY_VIEWER_ORE_DENIED_AIR=true",
+      "moddedTeddyPlaced": "[17:48:46] [Server thread/INFO]: [Not Secure] [Server] DC_VERIFY_MODDED_TEDDY_PLACED=true",
+      "moddedOrePlaced": "[17:48:46] [Server thread/INFO]: [Not Secure] [Server] DC_VERIFY_MODDED_ORE_PLACED=true",
+      "viewerScreenshot": "[17:48:46] [IO-Worker-1/INFO] (DiscoveryAdapterProbe) DC_ADAPTER_PROBE_SCREENSHOT role=viewer Saved screenshot as viewer-realmods.png",
+      "moddedScreenshot": "[17:48:46] [IO-Worker-1/INFO] (DiscoveryAdapterProbe) DC_ADAPTER_PROBE_SCREENSHOT role=modded Saved screenshot as modded-realmods.png"
+    },
+    "vanillaStayedConnected": true,
+    "profileAndAuditLines": [
+      "[17:48:04] [Server thread/INFO]: DiscoveryCore cataloged 60 mods: {LIBRARY=58, CONTENT=2}",
+      "[17:48:42] [Server thread/INFO]: System chat: VIEWER profile=v1:viewer rev=1",
+      "[17:48:42] [Server thread/INFO]: System chat: VIEWER profile=v1:viewer rev=1",
+      "[17:48:42] [Server thread/INFO]: System chat: READY profile=v1:nether_ores_reborn,plush_teddy rev=2",
+      "[17:48:46] [Server thread/INFO]: System chat: Audit: vanilla admission ready (3 adapted namespaces, 0 unadapted synced namespaces)",
+      "[17:48:46] [Server thread/INFO]: System chat: Adapters: mods=2 blocks=17 items=17 tabs=1 cache=2/64 (hits=4, misses=2, evictions=0)"
+    ]
+  }
+}

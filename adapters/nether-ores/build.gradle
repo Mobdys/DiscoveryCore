@@ -1,0 +1,12 @@
+base.archivesName = 'discovery-adapter-nether-ores'
+
+dependencies {
+    implementation project(':wire')
+    include project(':wire')
+    implementation project(':core')
+    implementation "eu.pb4:polymer-core:${polymer_version}"
+}
+
+tasks.withType(Jar).configureEach {
+    from(rootProject.file('fixture/licenses')) { into 'META-INF/licenses' }
+}

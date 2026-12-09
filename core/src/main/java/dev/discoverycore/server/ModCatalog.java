@@ -12,21 +12,32 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.Set;
+import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
+import net.fabricmc.fabric.api.event.registry.RegistryAttributeHolder;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.CustomValue;
 import net.fabricmc.loader.api.metadata.ModEnvironment;
+import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
 
 /** Diagnostic classification. No gameplay privilege follows from a catalog label. */
 final class ModCatalog {
     enum Kind { CONTENT, GAMEPLAY, DIMENSION, OPTIMIZATION, LIBRARY, CLIENT_ONLY, SERVER_ONLY, MIXED, UNKNOWN }
 
+    private static final Set<String> CORE_LIBRARIES = Set.of(
+            "minecraft", "java", "fabricloader", "fabric-api", "mixinextras",
+            "discoverycore", "discovery_wire", "polymer-bundled"
+    );
+
     static Map<String, Kind> inspect(MinecraftServer server) {
         Set<String> content = new HashSet<>();
-        for (var registry : java.util.List.of(BuiltInRegistries.BLOCK, BuiltInRegistries.ITEM, BuiltInRegistries.ENTITY_TYPE)) {
+        for (Identifier regId : BuiltInRegistries.REGISTRY.keySet()) {
+            Registry<?> registry = BuiltInRegistries.REGISTRY.getValue(regId);
+            if (registry == null) continue;
+            if (!RegistryAttributeHolder.get(registry).hasAttribute(RegistryAttribute.SYNCED)) continue;
             registry.keySet().stream().map(Identifier::getNamespace).forEach(content::add);
         }
         Set<String> dimensions = new HashSet<>();
@@ -51,13 +62,39 @@ final class ModCatalog {
         }
         if (meta.getEnvironment() == ModEnvironment.CLIENT) return Kind.CLIENT_ONLY;
         if (meta.getEnvironment() == ModEnvironment.SERVER) return Kind.SERVER_ONLY;
-        if (Set.of("minecraft", "java", "fabricloader", "fabric-api", "discoverycore").contains(id)
-                || mod.getContainingMod().map(m -> m.getMetadata().getId().equals("fabric-api")).orElse(false)) {
+        if (CORE_LIBRARIES.contains(id) || id.startsWith("polymer-") || isBundledLibrary(mod) || hasLibraryBadge(meta)) {
             return Kind.LIBRARY;
         }
         if (dimensions.contains(id)) return content.contains(id) ? Kind.MIXED : Kind.DIMENSION;
         if (content.contains(id)) return Kind.CONTENT;
         return Kind.UNKNOWN;
+    }
+
+    private static boolean isBundledLibrary(ModContainer mod) {
+        var container = mod.getContainingMod();
+        while (container.isPresent()) {
+            String parent = container.get().getMetadata().getId();
+            if ("fabric-api".equals(parent) || "polymer-bundled".equals(parent)
+                    || "polymer-core".equals(parent) || "fabricloader".equals(parent)) {
+                return true;
+            }
+            container = container.get().getContainingMod();
+        }
+        return false;
+    }
+
+    private static boolean hasLibraryBadge(net.fabricmc.loader.api.metadata.ModMetadata meta) {
+        if (!meta.containsCustomValue("modmenu")) return false;
+        var modmenu = meta.getCustomValue("modmenu");
+        if (modmenu.getType() != CustomValue.CvType.OBJECT) return false;
+        var badges = modmenu.getAsObject().get("badges");
+        if (badges == null || badges.getType() != CustomValue.CvType.ARRAY) return false;
+        for (var badge : badges.getAsArray()) {
+            if (badge.getType() == CustomValue.CvType.STRING && "library".equalsIgnoreCase(badge.getAsString())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static Map<String, Kind> overrides(Path file) {

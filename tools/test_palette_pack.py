@@ -41,7 +41,7 @@ class PaletteTest(unittest.TestCase):
         self.assertEqual(data, self.compile())
         self.assertLessEqual(len(data), pack.MAX_PACK)
         with zipfile.ZipFile(io.BytesIO(data)) as archive:
-            self.assertEqual([97, 1], json.loads(archive.read("pack.mcmeta"))["pack"]["min_format"])
+            self.assertEqual([104, 0], json.loads(archive.read("pack.mcmeta"))["pack"]["min_format"])
             self.assertIn(b"Example artist", archive.read("CREDITS.txt"))
             license_file, = [p for p in archive.namelist() if p.startswith("licenses/")]
             self.assertEqual((self.assets / "LICENSE").read_bytes(), archive.read(license_file))

@@ -8,5 +8,5 @@
   "environment": "server",
   "entrypoints": { "main": ["dev.discoverycore.benchmark.DiscoveryBenchmark"] },
   "mixins": ["discovery-benchmark.mixins.json"],
-  "depends": { "java": ">=25", "minecraft": "26.3", "fabric-api": "*" }
+  "depends": { "java": ">=25", "minecraft": "26.4", "fabric-api": "*" }
 }

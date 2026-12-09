@@ -6,14 +6,15 @@
   "environment": "client",
   "entrypoints": {
     "client": [
-      "org.discoverycore.smoke.SmokeClient"
+      "org.discoverycore.smoke.SmokeClient",
+      "org.discoverycore.smoke.AdapterSmokeProbe"
     ]
   },
   "mixins": [
     "discovery-smoke.mixins.json"
   ],
   "depends": {
-    "minecraft": "26.3",
+    "minecraft": "26.4",
     "fabric-api": "*"
   }
 }

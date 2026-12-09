@@ -6,4 +6,6 @@ pluginManagement {
     }
 }
 rootProject.name = 'DiscoveryCore'
-include 'wire', 'core', 'fixture', 'smoke', 'benchmark'
+include 'wire', 'core', 'fixture', 'smoke', 'benchmark', 'adapter-plush-teddy', 'adapter-nether-ores'
+project(':adapter-plush-teddy').projectDir = file('adapters/plush-teddy')
+project(':adapter-nether-ores').projectDir = file('adapters/nether-ores')

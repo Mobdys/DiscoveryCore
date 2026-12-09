@@ -1,4 +1,4 @@
-"""Build an optional Minecraft 26.3 pack from explicitly licensed palette textures."""
+"""Build an optional Minecraft 26.4 pack from explicitly licensed palette textures."""
 import argparse
 import hashlib
 import io
@@ -142,7 +142,7 @@ def build(manifest, asset_dir):
     textures = spec["textures"]
     if not isinstance(textures, dict) or not textures or not textures.keys() <= set(SLOTS):
         raise ValueError("Use one or more supported texture slots")
-    entries = {"pack.mcmeta": b'{"pack":{"min_format":[97,1],"max_format":[97,1],"description":"DiscoveryCore palette textures"}}\n'}
+    entries = {"pack.mcmeta": b'{"pack":{"min_format":[104,0],"max_format":[104,0],"description":"DiscoveryCore palette textures"}}\n'}
     credits = []
     for slot, entry in sorted(textures.items()):
         if not isinstance(entry, dict) or set(entry) != ENTRY_FIELDS or entry["redistribution_approved"] is not True:

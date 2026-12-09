@@ -49,7 +49,7 @@ class Scenario:
         instance = self.directory / role
         instance.mkdir()
         (instance / "options.txt").write_text(
-            "version:5023\nonboardAccessibility:false\njoinedFirstServer:true\npauseOnLostFocus:false\n"
+            "version:5136\nonboardAccessibility:false\njoinedFirstServer:true\npauseOnLostFocus:false\n"
             "renderDistance:5\nsimulationDistance:5\nmaxFps:30\nfullscreen:false\n"
             f'preferredGraphicsBackend:"{self.graphics}"\n'
             "key_key.attack:key.keyboard.unknown\nkey_key.use:key.keyboard.unknown\n"
@@ -209,7 +209,7 @@ def main():
     parser.add_argument("--graphics", choices=["default", "opengl", "vulkan"], default="default")
     parser.add_argument("--timeout", type=float, default=180, help="Seconds per observed stage")
     parser.add_argument("--output", type=Path, help="Parent directory for a fresh test run")
-    parser.add_argument("--vanilla-home", type=Path, help="Also exercise an installed Mojang 26.3 Windows client")
+    parser.add_argument("--vanilla-home", type=Path, help="Also exercise an installed Mojang 26.4 Windows client")
     cli = parser.parse_args()
     if not cli.prepared:
         prepare()

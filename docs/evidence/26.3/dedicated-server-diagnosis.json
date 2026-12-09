@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-09",
+  "environment": {
+    "serverType": "dedicated",
+    "minecraft": "26.3",
+    "java": "25.0.5",
+    "fabricLoader": "0.20.1",
+    "fabricApi": "0.169.0+26.3",
+    "polymer": "0.18.8+26.3",
+    "discoverycore": "0.1.0-alpha.2",
+    "discoveryFixture": "0.1.0-alpha.2",
+    "client": "official stock Minecraft 26.3 (no Fabric Loader, no mods, SHA-1 verified)"
+  },
+  "profiles": [
+    {
+      "name": "base",
+      "extraMods": [],
+      "catalogSummary": "{CONTENT=1, LIBRARY=43, UNKNOWN=13}",
+      "vanillaOutcome": "JOINED_PLAY",
+      "protocolPhase": "PLAY",
+      "notes": "Vanilla 26.3 client joined dedicated server cleanly and stayed in play because discoverycore and discovery_fixture objects are Polymer-adapted server entries."
+    },
+    {
+      "name": "roleplay_only",
+      "extraMods": ["roleplay_and_fun_assets 1.3.2"],
+      "catalogSummary": "{CONTENT=2, LIBRARY=43, UNKNOWN=13}",
+      "vanillaOutcome": "REJECTED_BEFORE_PLAY",
+      "protocolPhase": "CONFIGURATION",
+      "rejector": "fabric-registry-sync-v0 (RegistrySyncManager#configureClient)",
+      "reportedNamespaces": ["roleplay_and_fun_assets"],
+      "unadaptedRegistries": {
+        "minecraft:block": 2,
+        "minecraft:creative_mode_tab": 1,
+        "minecraft:entity_type": 1,
+        "minecraft:item": 49,
+        "minecraft:menu": 2
+      },
+      "networkClassCount": 1
+    },
+    {
+      "name": "create_only",
+      "extraMods": ["create 6.0.9-3 (Create Fly)"],
+      "catalogSummary": "{CONTENT=2, LIBRARY=43, UNKNOWN=13}",
+      "vanillaOutcome": "REJECTED_BEFORE_PLAY",
+      "protocolPhase": "CONFIGURATION",
+      "rejector": "fabric-registry-sync-v0 (RegistrySyncManager#configureClient)",
+      "reportedNamespaces": ["create"],
+      "unadaptedRegistries": {
+        "minecraft:block": 643,
+        "minecraft:block_entity_type": 114,
+        "minecraft:creative_mode_tab": 2,
+        "minecraft:data_component_predicate_type": 1,
+        "minecraft:data_component_type": 59,
+        "minecraft:entity_type": 10,
+        "minecraft:fluid": 10,
+        "minecraft:item": 693,
+        "minecraft:map_decoration_type": 1,
+        "minecraft:particle_type": 12,
+        "minecraft:recipe_serializer": 18,
+        "minecraft:recipe_type": 16,
+        "minecraft:sound_event": 78,
+        "minecraft:trigger_type": 90,
+        "create:* (13 custom registries)": 122
+      },
+      "networkClassCount": 132
+    },
+    {
+      "name": "twilight_only",
+      "extraMods": ["twilightforest 4.8.4219 (Twilight Forest: Re26)"],
+      "catalogSummary": "{CONTENT=1, LIBRARY=43, MIXED=1, UNKNOWN=16}",
+      "vanillaOutcome": "REJECTED_BEFORE_PLAY",
+      "protocolPhase": "CONFIGURATION",
+      "rejector": "fabric-registry-sync-v0 (RegistrySyncManager#configureClient)",
+      "reportedNamespaces": ["twilightforest"],
+      "customDimensions": ["twilightforest:twilight_forest"],
+      "unadaptedRegistries": {
+        "minecraft:attribute": 3,
+        "minecraft:block": 538,
+        "minecraft:block_entity_type": 36,
+        "minecraft:consume_effect_type": 1,
+        "minecraft:creative_mode_tab": 5,
+        "minecraft:custom_stat": 10,
+        "minecraft:data_component_type": 47,
+        "minecraft:entity_type": 102,
+        "minecraft:item": 675,
+        "minecraft:map_decoration_type": 15,
+        "minecraft:menu": 1,
+        "minecraft:mob_effect": 1,
+        "minecraft:particle_type": 29,
+        "minecraft:recipe_serializer": 13,
+        "minecraft:sound_event": 329,
+        "fabric-object-builder-api-v1:tracked_data_handler": 4,
+        "twilightforest:* (6 custom registries)": 31
+      },
+      "networkClassCount": 56
+    },
+    {
+      "name": "all_three",
+      "extraMods": [
+        "create 6.0.9-3 (Create Fly)",
+        "roleplay_and_fun_assets 1.3.2",
+        "twilightforest 4.8.4219 (Twilight Forest: Re26)"
+      ],
+      "catalogSummary": "{CONTENT=3, LIBRARY=43, MIXED=1, UNKNOWN=16}",
+      "vanillaOutcome": "REJECTED_BEFORE_PLAY",
+      "protocolPhase": "CONFIGURATION",
+      "rejector": "fabric-registry-sync-v0 (RegistrySyncManager#configureClient)",
+      "reportedNamespaces": ["create", "roleplay_and_fun_assets", "twilightforest"],
+      "notes": "Reproduces the observed desktop dedicated-server failure exactly. All three mods register unadapted entries into Fabric-synced registries before play phase begins."
+    }
+  ]
+}

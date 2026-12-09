@@ -4,9 +4,9 @@
 
 [**Türkçe**](README.tr.md) · [Compatibility](COMPATIBILITY.md) · [Real-client test results](docs/RESULTS.md) · [Architecture](ARCHITECTURE.md) · [Roadmap](ROADMAP.md)
 
-## Installation for 0.2.0-alpha.1 (Minecraft 26.4 dev branch)
+## Installation for 0.2.0-alpha.1 (Minecraft 26.4 pre-release)
 
-> **Upstream RC notice:** Minecraft `26.4`, Fabric Loader `0.20.1`, Fabric API `0.169.3+26.4`, and Loom `1.19.7` are stable releases. As of `2026-12-09`, Polymer's latest upstream release is **`0.19.0+26.4-rc-1`** (pre-release/RC). Do not treat this branch as a stable 26.4 release until a stable Polymer `+26.4` artifact is published and verified. For the published 26.3 release, see tag `v0.1.0-alpha.2`.
+> **Upstream RC notice:** Minecraft `26.4`, Fabric Loader `0.20.1`, Fabric API `0.169.3+26.4`, and Loom `1.19.7` are stable releases. As of `2026-12-09`, Polymer's latest upstream release is **`0.19.0+26.4-rc-1`** (pre-release/RC). Do not treat `0.2.0-alpha.1` as a stable 26.4 release until a stable Polymer `+26.4` artifact is published and verified. For the published 26.3 release, see tag `v0.1.0-alpha.2`.
 
 Install DiscoveryCore on the Minecraft 26.4 Fabric server. Players can join using the official, unmodified 26.4 game whenever every modded synced registry on the server is adapted.
 

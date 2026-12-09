@@ -4,9 +4,9 @@
 
 [İngilizce README](README.md) · [Uyumluluk tablosu](COMPATIBILITY.md) · [Gerçek istemcilerle test sonuçları](docs/RESULTS.md) · [Mimari](ARCHITECTURE.md) · [Yol haritası](ROADMAP.md)
 
-## 0.2.0-alpha.1 kurulumu (Minecraft 26.4 geliştirme dalı)
+## 0.2.0-alpha.1 kurulumu (Minecraft 26.4 ön-sürümü)
 
-> **Ön-sürüm bağımlılık notu:** Minecraft `26.4`, Fabric Loader `0.20.1`, Fabric API `0.169.3+26.4` ve Loom `1.19.7` kararlı sürümlerdir. `2026-12-09` itibarıyla Polymer'ın en güncel sürümü **`0.19.0+26.4-rc-1`** (RC) olduğundan bu dal, kararlı Polymer `+26.4` çıkıp doğrulanana kadar kararlı 26.4 yayını olarak ilan edilmez. Yayımlanmış 26.3 sürümü için `v0.1.0-alpha.2` etiketine bakın.
+> **Ön-sürüm bağımlılık notu:** Minecraft `26.4`, Fabric Loader `0.20.1`, Fabric API `0.169.3+26.4` ve Loom `1.19.7` kararlı sürümlerdir. `2026-12-09` itibarıyla Polymer'ın en güncel sürümü **`0.19.0+26.4-rc-1`** (RC) olduğundan `0.2.0-alpha.1`, kararlı Polymer `+26.4` çıkıp doğrulanana kadar kararlı 26.4 yayını olarak ilan edilmez. Yayımlanmış 26.3 sürümü için `v0.1.0-alpha.2` etiketine bakın.
 
 **Sunucuya** Java 25, Fabric Loader 0.20.1, Fabric API 0.169.3+26.4, Polymer `0.19.0+26.4-rc-1` (veya çıkacak kararlı `+26.4`) ve DiscoveryCore `0.2.0-alpha.1` kurun. Sunucudaki senkronize kayıtların tamamı adaptörlü olduğunda oyuncular modsuz resmî Minecraft Java Edition 26.4 istemcisiyle doğrudan bağlanabilir.
 
